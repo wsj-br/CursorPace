@@ -8,6 +8,9 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+- **Changed**: estimates - daily burn, run-out, and the projected percent at renewal now use the average pace since cycle start blended with seven days at the expected pace (`CycleCalculator.EstimatePriorDays`), replacing Theil-Sen. On real usage history, Theil-Sen's median slope was dragged down by quiet days between bursts and predicted renewal percents far too low.
+- **Changed**: cards - when a reading is above the expected line, the run-out forecast adds a smaller **If usage stops, back on pace** line with that date and, on the live cycle, the wait.
+
 ## [0.3.9] - 2026-11-22
 
 - **Added**: install - the macOS bundle declares `NSLocalNetworkUsageDescription` to explain why CursorPace connects to a local sync server.

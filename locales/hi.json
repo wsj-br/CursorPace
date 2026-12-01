@@ -70,6 +70,7 @@
   "Cursor account (connected)": "Cursor खाता (कनेक्टेड)",
   "Cursor account (disconnected)": "Cursor खाता (डिस्कनेक्टेड)",
   "Copyright © 2026 Waldemar Scudeller Jr.": "कॉपीराइट © 2026 Waldemar Scudeller Jr.",
+  "If usage stops, back on pace {0}": "उपयोग बंद होने पर, गति पर वापस {0}",
   "Expected usage reaches {0} then, if this reading stays at {0}.": "अनुमानित उपयोग तब {0} तक पहुँच जाता है, यदि यह रीडिंग {0} पर बनी रहती है।",
   "now": "अभी",
   "in {0}": "{0} में",

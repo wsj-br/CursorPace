@@ -10,7 +10,7 @@
 
 Desktop app for Windows, Linux, and macOS that tracks Cursor model quota across a billing cycle. Sign in with your Cursor account to pull usage automatically. The chart shows two independent percentages: **Cursor Models** and **Other Models**.
 
-The dashed **Expected usage** line is a straight pace from 0% at cycle start to 100% at the next renewal. Cursor and Other Models follow your samples. A separate estimate projects daily burn and run-out. [QUICKSTART.md](QUICKSTART.md) covers the chart, the tray, and settings.
+The dashed **Expected usage** line is a straight pace from 0% at cycle start to 100% at the next renewal. Cursor and Other Models follow your samples. A separate estimate projects daily burn and run-out from your average pace so far, eased toward the expected pace so one busy day or quiet week does not swing it. [QUICKSTART.md](QUICKSTART.md) covers the chart, the tray, and settings.
 
 Sign in uses an embedded native WebView (WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux) and your Cursor dashboard session. There is no official personal-plan API and no Team API key.
 

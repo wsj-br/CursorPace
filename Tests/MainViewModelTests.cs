@@ -513,7 +513,7 @@ public class MainViewModelTests
     }
 
     [Fact]
-    public void ForecastCard_WhenAboveExpected_ShowsWhenTheLineCatchesTheReading()
+    public void ForecastCard_WhenAboveExpected_ShowsRunOutAndWhenTheLineCatchesTheReading()
     {
         var calculator = new CycleCalculator();
         var start = new DateTime(2026, 8, 1);
@@ -532,14 +532,20 @@ public class MainViewModelTests
             new FakeStartup(),
             clock);
 
+        var runOut = calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples);
         var caught = UsageChartSeriesBuilder.InstantAtLinearExpectedPercent(cycle, 40m);
         var shown = UsageChartSeriesBuilder.FormatEndpointPercent(40m);
-        Assert.Null(calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples));
-        Assert.Equal("Cursor back on pace", vm.CursorForecastLabel);
-        Assert.Equal(caught.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture), vm.CursorForecastText);
-        Assert.Equal("in " + UsageChartSeriesBuilder.FormatPaceWait(caught - latest), vm.CursorForecastWait);
-        Assert.True(vm.CursorForecastHasWait);
-        Assert.True(vm.CursorForecastIsBackOnPace);
+        Assert.NotNull(runOut);
+        Assert.Equal("Cursor Models run out", vm.CursorForecastLabel);
+        Assert.Equal(runOut.Value.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture), vm.CursorForecastText);
+        Assert.Equal("in " + UsageChartSeriesBuilder.FormatPaceWait(runOut.Value - latest), vm.CursorForecastWait);
+        Assert.True(vm.CursorForecastIsRunOut);
+        Assert.True(vm.CursorForecastHasPace);
+        Assert.Equal(
+            "If usage stops, back on pace " + caught.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture),
+            vm.CursorForecastPaceText);
+        Assert.Equal("in " + UsageChartSeriesBuilder.FormatPaceWait(caught - latest), vm.CursorForecastPaceWait);
+        Assert.True(vm.CursorForecastHasPaceWait);
         Assert.Equal(
             $"Expected usage reaches {shown} then, if this reading stays at {shown}.",
             vm.CursorForecastHint);
@@ -549,6 +555,30 @@ public class MainViewModelTests
         Assert.Equal(UsageChartSeriesBuilder.FormatEndpointPercent(projected!.Value), vm.OtherForecastText);
         Assert.True(vm.OtherForecastIsAtRenewal);
         Assert.False(vm.OtherForecastHasWait);
+        Assert.False(vm.OtherForecastHasPace);
+    }
+
+    [Fact]
+    public void ForecastCard_AboveExpectedWithoutAnEstimate_ShowsWhenTheLineCatchesTheReading()
+    {
+        var calculator = new CycleCalculator();
+        var start = new DateTime(2026, 8, 1);
+        var cycle = calculator.GenerateCycleFromBounds(start, new DateTime(2026, 9, 1));
+        var samples = new List<UsageSample> { SampleAt(start, 40m, 0m) };
+        var clock = new FakeClock { Now = start.AddHours(1) };
+        var vm = CreateViewModel(
+            new FakeSync { IsSignedIn = true, Status = SyncStatus.Ok, Samples = samples },
+            new FakePlanStore { Settings = new AppSettings { ActiveCycle = cycle } },
+            new FakeStartup(),
+            clock);
+
+        var caught = UsageChartSeriesBuilder.InstantAtLinearExpectedPercent(cycle, 40m);
+        Assert.Null(calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal("Cursor back on pace", vm.CursorForecastLabel);
+        Assert.Equal(caught.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture), vm.CursorForecastText);
+        Assert.Equal("in " + UsageChartSeriesBuilder.FormatPaceWait(caught - clock.Now), vm.CursorForecastWait);
+        Assert.True(vm.CursorForecastIsBackOnPace);
+        Assert.False(vm.CursorForecastHasPace);
     }
 
     [Fact]
@@ -634,7 +664,7 @@ public class MainViewModelTests
     }
 
     [Fact]
-    public void ForecastCard_ArchivedCycle_ShowsTheCatchUpDateWithoutAWait()
+    public void ForecastCard_ArchivedCycle_ShowsTheCatchUpLineWithoutAWait()
     {
         var calculator = new CycleCalculator();
         var previous = calculator.GenerateCycleFromBounds(new DateTime(2026, 7, 1), new DateTime(2026, 8, 1));
@@ -659,10 +689,14 @@ public class MainViewModelTests
         vm.GoToPreviousCycleCommand.Execute(null);
 
         var caught = UsageChartSeriesBuilder.InstantAtLinearExpectedPercent(previous, 40m);
-        Assert.Equal("Cursor back on pace", vm.CursorForecastLabel);
-        Assert.Equal(caught.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture), vm.CursorForecastText);
+        Assert.Equal("Cursor Models run out", vm.CursorForecastLabel);
         Assert.False(vm.CursorForecastHasWait);
         Assert.Equal(string.Empty, vm.CursorForecastWait);
+        Assert.Equal(
+            "If usage stops, back on pace " + caught.ToString("dd-MMM HH:mm", CultureInfo.CurrentCulture),
+            vm.CursorForecastPaceText);
+        Assert.False(vm.CursorForecastHasPaceWait);
+        Assert.Equal(string.Empty, vm.CursorForecastPaceWait);
     }
 
     [Fact]

@@ -55,13 +55,13 @@ public class SampleEstimationTests
     }
 
     [Fact]
-    public void EstimateDailyUsage_FewerThanTwoSamples_ReturnsNull()
+    public void EstimateDailyUsage_OnlySampleAtCycleStart_ReturnsNull()
     {
         var start = new DateTime(2026, 1, 1);
         var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
         var samples = new List<UsageSample>
         {
-            SampleAt(start.AddHours(12), 20m, 20m)
+            SampleAt(start, 20m, 20m)
         };
 
         Assert.Null(_calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples));
@@ -69,33 +69,28 @@ public class SampleEstimationTests
     }
 
     [Fact]
-    public void EstimateDailyUsage_SameDayCluster_UsesOriginAndLastSample()
+    public void EstimateDailyUsage_SingleSampleAfterStart_BlendsAveragePaceWithExpectedPace()
     {
         var start = new DateTime(2026, 8, 2, 22, 19, 47);
         var cycle = _calculator.GenerateCycleFromBounds(start, start.AddMonths(1));
         var lastLocal = new DateTime(2026, 8, 18, 13, 1, 24);
-        var other = 52.5636m;
         var samples = new List<UsageSample>
         {
-            SampleAt(new DateTime(2026, 8, 18, 12, 40, 13), 33.89625m, other),
-            SampleAt(new DateTime(2026, 8, 18, 12, 52, 6), 33.955m, other),
-            SampleAt(new DateTime(2026, 8, 18, 12, 54, 20), 33.955m, other),
-            SampleAt(lastLocal, 34.0425m, other)
+            SampleAt(lastLocal, 34.0425m, 52.5636m)
         };
 
-        var elapsedDays = (decimal)(lastLocal - start).TotalDays;
-        var cursorRate = _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples);
-        var otherRate = _calculator.EstimateDailyUsage(cycle, QuotaKind.OtherModels, samples);
-        Assert.NotNull(cursorRate);
-        Assert.NotNull(otherRate);
-        Assert.Equal(34.0425m / elapsedDays, cursorRate.Value, precision: 10);
-        Assert.Equal(other / elapsedDays, otherRate.Value, precision: 10);
-        Assert.Equal(0m, _calculator.ProjectedPercent(cycle, QuotaKind.CursorModels, 1, samples)!.Value, precision: 10);
-        Assert.Equal(0m, _calculator.ProjectedPercent(cycle, QuotaKind.OtherModels, 1, samples)!.Value, precision: 10);
+        Assert.Equal(
+            BlendedDailyRate(cycle, lastLocal, 34.0425m),
+            _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value,
+            precision: 10);
+        Assert.Equal(
+            BlendedDailyRate(cycle, lastLocal, 52.5636m),
+            _calculator.EstimateDailyUsage(cycle, QuotaKind.OtherModels, samples)!.Value,
+            precision: 10);
     }
 
     [Fact]
-    public void EstimateDailyUsage_TwoSamplesOnSameDate_CollapsesToLastAndOrigin()
+    public void EstimateDailyUsage_UsesOnlyTheNewestSample()
     {
         var start = new DateTime(2026, 8, 2, 22, 0, 0);
         var cycle = _calculator.GenerateCycleFromBounds(start, start.AddMonths(1));
@@ -103,48 +98,60 @@ public class SampleEstimationTests
         var evening = noon.AddHours(6);
         var samples = new List<UsageSample>
         {
+            SampleAt(start.AddDays(2), 30m, 40m),
             SampleAt(noon, 30m, 40m),
             SampleAt(evening, 36m, 40m)
         };
 
-        var elapsedDays = (decimal)(evening - start).TotalDays;
         var rate = _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples);
         Assert.NotNull(rate);
-        Assert.Equal(36m / elapsedDays, rate.Value, precision: 10);
+        Assert.Equal(BlendedDailyRate(cycle, evening, 36m), rate.Value, precision: 10);
+        Assert.Equal(
+            36m,
+            _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, evening, samples)!.Value,
+            precision: 10);
     }
 
     [Fact]
-    public void EstimateDailyUsage_RealSampleOnCycleStartDate_DoesNotPrependOrigin()
+    public void EstimateDailyUsage_BurstRightAfterCycleStart_IsDampedTowardExpectedPace()
     {
         var start = new DateTime(2026, 8, 2, 22, 19, 47);
         var cycle = _calculator.GenerateCycleFromBounds(start, start.AddMonths(1));
-        var day1 = start.AddMinutes(40);
-        var later = start.AddDays(10);
         var samples = new List<UsageSample>
         {
-            SampleAt(day1, 5m, 5m),
-            SampleAt(later, 25m, 25m)
+            SampleAt(start.AddMinutes(40), 5m, 5m)
         };
 
-        var spanDays = (decimal)(later - day1).TotalDays;
         var rate = _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples);
+        var expectedPacePerDay = 100m / ((decimal)(cycle.NextRenewal - cycle.CycleStart).TotalDays);
         Assert.NotNull(rate);
-        Assert.Equal(20m / spanDays, rate.Value, precision: 10);
+        Assert.Equal(BlendedDailyRate(cycle, start.AddMinutes(40), 5m), rate.Value, precision: 10);
+        Assert.True(rate.Value > expectedPacePerDay);
+        Assert.True(rate.Value < expectedPacePerDay + 1m);
     }
 
     [Fact]
     public void EstimateRunOutDayNumber_WithSamples_ProjectsFromLastTimestamp()
     {
-        var start = new DateTime(2026, 8, 2);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
+        var start = new DateTime(2026, 2, 1);
+        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(28));
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(start.AddDays(10), 50m, 50m)
+            SampleAt(start.AddDays(3), 15m, 15m)
         };
 
-        Assert.Equal(5m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
-        Assert.Equal(21, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal(4m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
+        Assert.Equal(start.AddDays(24.25), _calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal(25, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
+    }
+
+    private static decimal BlendedDailyRate(QuotaCycle cycle, DateTime last, decimal percent)
+    {
+        var elapsedDays = (decimal)(last - cycle.CycleStart).TotalDays;
+        var cycleDays = (decimal)(cycle.NextRenewal - cycle.CycleStart).TotalDays;
+        var prior = CycleCalculator.EstimatePriorDays;
+        return (percent + 100m * prior / cycleDays) / (elapsedDays + prior);
     }
 
     private static UsageSample SampleAt(DateTime local, decimal cursor, decimal other)

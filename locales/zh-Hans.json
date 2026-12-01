@@ -69,6 +69,7 @@
   "Cursor account (connected)": "Cursor 帐户 (已连接)",
   "Cursor account (disconnected)": "Cursor 帐户 (已断开连接)",
   "Copyright © 2026 Waldemar Scudeller Jr.": "版权所有 © 2026 Waldemar Scudeller Jr.",
+  "If usage stops, back on pace {0}": "如果用量停止，恢复正常速度 {0}",
   "Expected usage reaches {0} then, if this reading stays at {0}.": "预期用量届时将达到 {0}，如果此读数保持在 {0}。",
   "now": "现在",
   "in {0}": "在 {0} 内",

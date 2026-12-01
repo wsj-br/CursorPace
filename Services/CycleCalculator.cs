@@ -6,6 +6,12 @@ public sealed class CycleCalculator : ICycleCalculator
 {
     private const decimal SecondsPerDay = 86400m;
 
+    /// <summary>
+    /// Pseudo-days at the expected pace (100% over the cycle) blended into the observed average pace,
+    /// so one early burst or quiet week does not swing the estimate.
+    /// </summary>
+    public const decimal EstimatePriorDays = 7m;
+
     public QuotaCycle GenerateCycleFromBounds(DateTime startLocal, DateTime endLocal)
     {
         if (endLocal <= startLocal)
@@ -101,18 +107,22 @@ public sealed class CycleCalculator : ICycleCalculator
         DateTime local,
         IReadOnlyList<UsageSample>? samples)
     {
-        if (!TryEstimateRate(cycle, kind, samples, out var ratePerSecond, out var points)
-            || points.Count == 0)
-        {
+        if (!TryEstimateRate(cycle, kind, samples, out var ratePerSecond, out var last))
             return null;
-        }
 
-        var last = points[^1];
         var targetX = AxisSeconds(cycle, local);
         return last.Percent + ratePerSecond * (targetX - last.X);
     }
 
     public bool TryGetLastUpdate(
+        QuotaCycle cycle,
+        QuotaKind kind,
+        IReadOnlyList<UsageSample>? samples,
+        out DateTime instant,
+        out decimal percent) =>
+        TryGetLastUpdateCore(cycle, kind, samples, out instant, out percent);
+
+    private static bool TryGetLastUpdateCore(
         QuotaCycle cycle,
         QuotaKind kind,
         IReadOnlyList<UsageSample>? samples,
@@ -147,13 +157,9 @@ public sealed class CycleCalculator : ICycleCalculator
         QuotaKind kind,
         IReadOnlyList<UsageSample>? samples)
     {
-        if (!TryEstimateRate(cycle, kind, samples, out var ratePerSecond, out var points)
-            || points.Count == 0)
-        {
+        if (!TryEstimateRate(cycle, kind, samples, out var ratePerSecond, out var last))
             return null;
-        }
 
-        var last = points[^1];
         var lastInstant = cycle.CycleStart.AddTicks(SecondsToTicks(last.X));
         if (last.Percent >= 100m)
             return lastInstant;
@@ -255,46 +261,22 @@ public sealed class CycleCalculator : ICycleCalculator
         QuotaKind kind,
         IReadOnlyList<UsageSample>? samples,
         out decimal ratePerSecond,
-        out List<(decimal X, decimal Percent)> points)
+        out (decimal X, decimal Percent) last)
     {
         ratePerSecond = 0m;
-        points = CollectEstimatePoints(cycle, kind, samples);
-        if (points.Count < 2)
+        last = default;
+        if (!TryGetLastUpdateCore(cycle, kind, samples, out var instant, out var percent))
             return false;
 
-        var rate = MedianOfPairwiseSlopes(points);
-        if (rate is null)
+        var x = AxisSeconds(cycle, instant);
+        if (x <= 0m)
             return false;
 
-        ratePerSecond = rate.Value;
+        // Usage is 0% at CycleStart; blend that average pace with EstimatePriorDays at the expected pace.
+        var priorSeconds = EstimatePriorDays * SecondsPerDay;
+        ratePerSecond = (percent + 100m * priorSeconds / CycleSeconds(cycle)) / (x + priorSeconds);
+        last = (x, percent);
         return true;
-    }
-
-    private static List<(decimal X, decimal Percent)> CollectEstimatePoints(
-        QuotaCycle cycle,
-        QuotaKind kind,
-        IReadOnlyList<UsageSample>? samples)
-    {
-        var points = new List<(decimal X, decimal Percent)>();
-        var lastByDate = new Dictionary<DateTime, UsageSample>();
-        foreach (var sample in EnumerateInCycle(cycle, samples))
-        {
-            var date = sample.TimestampUtc.LocalDateTime.Date;
-            if (!lastByDate.TryGetValue(date, out var existing)
-                || sample.TimestampUtc > existing.TimestampUtc)
-            {
-                lastByDate[date] = sample;
-            }
-        }
-
-        if (!lastByDate.ContainsKey(cycle.CycleStart.Date))
-            points.Add((0m, 0m));
-
-        foreach (var sample in lastByDate.Values)
-            points.Add((AxisSeconds(cycle, sample.TimestampUtc.LocalDateTime), sample.GetPercent(kind)));
-
-        points.Sort((left, right) => left.X.CompareTo(right.X));
-        return points;
     }
 
     private static IEnumerable<UsageSample> EnumerateInCycle(
@@ -349,39 +331,6 @@ public sealed class CycleCalculator : ICycleCalculator
         }
 
         return anchors[^1].Percent;
-    }
-
-    private static decimal? MedianOfPairwiseSlopes(List<(decimal X, decimal Percent)> points)
-    {
-        if (points.Count < 2)
-            return null;
-
-        var slopes = new List<decimal>();
-        for (var i = 0; i < points.Count; i++)
-        {
-            for (var j = i + 1; j < points.Count; j++)
-            {
-                var span = points[j].X - points[i].X;
-                if (span <= 0)
-                    continue;
-                slopes.Add((points[j].Percent - points[i].Percent) / span);
-            }
-        }
-
-        if (slopes.Count == 0)
-            return null;
-
-        return Median(slopes);
-    }
-
-    private static decimal Median(List<decimal> values)
-    {
-        values.Sort();
-        var count = values.Count;
-        if (count % 2 == 1)
-            return values[count / 2];
-
-        return (values[count / 2 - 1] + values[count / 2]) / 2m;
     }
 
     private static decimal TicksToSeconds(long ticks) =>

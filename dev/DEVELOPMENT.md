@@ -195,7 +195,7 @@ Keep the usage HTTP call inside `NativeWebView` (`fetch` with credentials). Do n
 
 | File                                                                                                          | When to update                                                                                                                                                        |
 | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CycleCalculatorTests.cs`                                                                                     | Cycle bounds, `ExpectedPercentAt`, Theil-Sen, run-out                                                                                                                 |
+| `CycleCalculatorTests.cs`                                                                                     | Cycle bounds, `ExpectedPercentAt`, blended pace estimate, run-out                                                                                                     |
 | `SampleEstimationTests.cs`                                                                                    | Sample-driven expected percents, burn, and run-out                                                                                                                    |
 | `UsageChartSeriesBuilderTests.cs` / `UsageChartRangeTests.cs` / `UsageChartViewModelTests.cs`                 | Chart seconds mapping, linear Expected usage, range windows, drag zoom, raw and daily samples, hover interpolation and range deltas, 10% Y axis capped at 120% |
 | `SyncScheduleTests.cs`                                                                                        | Launch skip window and clock-aligned intervals                                                                                                                        |
@@ -224,7 +224,7 @@ Keep the usage HTTP call inside `NativeWebView` (`fetch` with credentials). Do n
 - `GenerateCycleFromBounds` timed instants and calendar day rows
 - Seconds axis (`AxisSeconds` / `CycleSeconds`)
 - `ExpectedPercentAt` through samples then to `NextRenewal`
-- Theil-Sen daily usage, uncapped burn projections, run-out instants, and independent quota estimates
+- Blended average-pace daily usage, uncapped burn projections, run-out instants, and independent quota estimates
 - Independent Cursor Models vs Other Models
 
 Add cases next to the existing facts when you change those areas. Do not commit session tokens.

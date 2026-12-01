@@ -69,6 +69,7 @@
   "Cursor account (connected)": "Cursorアカウント (接続済み)",
   "Cursor account (disconnected)": "Cursorアカウント (未接続)",
   "Copyright © 2026 Waldemar Scudeller Jr.": "Copyright © 2026 Waldemar Scudeller Jr.",
+  "If usage stops, back on pace {0}": "使用を停止すると、{0}には元のペースに戻ります",
   "Expected usage reaches {0} then, if this reading stays at {0}.": "この読み取り値が{0}のままであれば、予想使用量はその時点で{0}に達します。",
   "now": "現在",
   "in {0}": "{0}後",

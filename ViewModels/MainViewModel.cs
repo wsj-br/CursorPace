@@ -152,6 +152,22 @@ public sealed class MainViewModel : ViewModelBase
 
     public string OtherForecastHint => Forecast(QuotaKind.OtherModels).Hint;
 
+    public string CursorForecastPaceText => Forecast(QuotaKind.CursorModels).PaceText;
+
+    public string OtherForecastPaceText => Forecast(QuotaKind.OtherModels).PaceText;
+
+    public string CursorForecastPaceWait => Forecast(QuotaKind.CursorModels).PaceWait;
+
+    public string OtherForecastPaceWait => Forecast(QuotaKind.OtherModels).PaceWait;
+
+    public bool CursorForecastHasPace => CursorForecastPaceText.Length > 0;
+
+    public bool OtherForecastHasPace => OtherForecastPaceText.Length > 0;
+
+    public bool CursorForecastHasPaceWait => CursorForecastPaceWait.Length > 0;
+
+    public bool OtherForecastHasPaceWait => OtherForecastPaceWait.Length > 0;
+
     public bool CursorForecastIsRunOut => Forecast(QuotaKind.CursorModels).Kind == QuotaForecastKind.RunOut;
 
     public bool OtherForecastIsRunOut => Forecast(QuotaKind.OtherModels).Kind == QuotaForecastKind.RunOut;
@@ -693,6 +709,14 @@ public sealed class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(OtherForecastHasWait));
         OnPropertyChanged(nameof(CursorForecastHint));
         OnPropertyChanged(nameof(OtherForecastHint));
+        OnPropertyChanged(nameof(CursorForecastPaceText));
+        OnPropertyChanged(nameof(OtherForecastPaceText));
+        OnPropertyChanged(nameof(CursorForecastPaceWait));
+        OnPropertyChanged(nameof(OtherForecastPaceWait));
+        OnPropertyChanged(nameof(CursorForecastHasPace));
+        OnPropertyChanged(nameof(OtherForecastHasPace));
+        OnPropertyChanged(nameof(CursorForecastHasPaceWait));
+        OnPropertyChanged(nameof(OtherForecastHasPaceWait));
         OnPropertyChanged(nameof(CursorForecastIsRunOut));
         OnPropertyChanged(nameof(OtherForecastIsRunOut));
         OnPropertyChanged(nameof(CursorForecastIsBackOnPace));
@@ -813,13 +837,23 @@ public sealed class MainViewModel : ViewModelBase
         return latest;
     }
 
-    private readonly record struct QuotaForecast(QuotaForecastKind Kind, string Label, string Value, string Wait, string Hint);
+    private readonly record struct QuotaForecast(
+        QuotaForecastKind Kind,
+        string Label,
+        string Value,
+        string Wait,
+        string Hint,
+        string PaceText = "",
+        string PaceWait = "");
+
+    private readonly record struct CatchUp(string Value, string Wait, string Hint);
 
     private QuotaForecast Forecast(QuotaKind kind)
     {
         if (_displayedCycle == null)
             return new QuotaForecast(QuotaForecastKind.Unknown, RunOutLabel(kind), "—", string.Empty, string.Empty);
 
+        var catchUp = ForecastCatchUp(kind);
         var runOut = _calculator.EstimateRunOutInstant(_displayedCycle, kind, _sync.Samples);
         if (runOut.HasValue)
         {
@@ -831,28 +865,23 @@ public sealed class MainViewModel : ViewModelBase
                 RunOutLabel(kind),
                 runOut.Value.ToString(InfoCardDateTimeFormat, CultureInfo.CurrentCulture),
                 wait,
-                string.Empty);
+                catchUp?.Hint ?? string.Empty,
+                catchUp is { } pace ? T("If usage stops, back on pace {0}", pace.Value) : string.Empty,
+                catchUp?.Wait ?? string.Empty);
         }
 
-        if (GetLastMeasure() is not { } measure)
-            return new QuotaForecast(QuotaForecastKind.Unknown, RunOutLabel(kind), "—", string.Empty, string.Empty);
-
-        var percent = measure.Sample.GetPercent(kind);
-        var pace = UsageChartSeriesBuilder.ClassifyUsagePace(percent - measure.Expected);
-        if (pace == UsagePace.Over)
+        if (catchUp is { } back)
         {
-            var instant = UsageChartSeriesBuilder.InstantAtLinearExpectedPercent(_displayedCycle, percent);
-            var shown = UsageChartSeriesBuilder.FormatEndpointPercent(percent);
-            var wait = IsViewingLiveCycle
-                ? FormatReturnWait(instant - _clock.Now)
-                : string.Empty;
             return new QuotaForecast(
                 QuotaForecastKind.BackOnPace,
                 BackOnPaceLabel(kind),
-                instant.ToString(InfoCardDateTimeFormat, CultureInfo.CurrentCulture),
-                wait,
-                T("Expected usage reaches {0} then, if this reading stays at {0}.", shown));
+                back.Value,
+                back.Wait,
+                back.Hint);
         }
+
+        if (GetLastMeasure() is null)
+            return new QuotaForecast(QuotaForecastKind.Unknown, RunOutLabel(kind), "—", string.Empty, string.Empty);
 
         var projected = _calculator.ProjectedPercentAt(
             _displayedCycle,
@@ -867,6 +896,26 @@ public sealed class MainViewModel : ViewModelBase
                 : "—",
             string.Empty,
             string.Empty);
+    }
+
+    private CatchUp? ForecastCatchUp(QuotaKind kind)
+    {
+        if (_displayedCycle == null || GetLastMeasure() is not { } measure)
+            return null;
+
+        var percent = measure.Sample.GetPercent(kind);
+        if (UsageChartSeriesBuilder.ClassifyUsagePace(percent - measure.Expected) != UsagePace.Over)
+            return null;
+
+        var instant = UsageChartSeriesBuilder.InstantAtLinearExpectedPercent(_displayedCycle, percent);
+        var shown = UsageChartSeriesBuilder.FormatEndpointPercent(percent);
+        var wait = IsViewingLiveCycle
+            ? FormatReturnWait(instant - _clock.Now)
+            : string.Empty;
+        return new CatchUp(
+            instant.ToString(InfoCardDateTimeFormat, CultureInfo.CurrentCulture),
+            wait,
+            T("Expected usage reaches {0} then, if this reading stays at {0}.", shown));
     }
 
     private static string FormatReturnWait(TimeSpan wait)

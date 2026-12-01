@@ -164,74 +164,93 @@ public class CycleCalculatorTests
     }
 
     [Fact]
-    public void EstimateDailyUsage_TwoSamples_UsesElapsedSeconds()
+    public void EstimateDailyUsage_BlendsAveragePaceWithSevenDaysOfExpectedPace()
     {
-        var start = new DateTime(2026, 8, 2, 22, 0, 0);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddMonths(1));
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(start.AddHours(12), 6m, 8m)
+            SampleAt(start.AddDays(3), 15m, 0m)
         };
 
-        Assert.Equal(12m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
-        Assert.Equal(6m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddHours(12), samples)!.Value, precision: 10);
-        Assert.Equal(12m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(1), samples)!.Value, precision: 10);
+        // (15% + 7 days * 100% / 28 days) / (3 + 7) days
+        Assert.Equal(4m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
+        Assert.Equal(15m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(3), samples)!.Value, precision: 10);
+        Assert.Equal(19m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(4), samples)!.Value, precision: 10);
+        Assert.Equal(115m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, cycle.NextRenewal, samples)!.Value, precision: 10);
     }
 
     [Fact]
     public void EstimateDailyUsage_IndependentQuotas()
     {
-        var start = new DateTime(2026, 1, 1);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(start.AddDays(9), 45m, 0m)
+            SampleAt(start.AddDays(3), 15m, 0m)
         };
 
-        Assert.Equal(5m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
-        Assert.Equal(0m, _calculator.EstimateDailyUsage(cycle, QuotaKind.OtherModels, samples)!.Value, precision: 10);
-        Assert.Equal(21, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal(4m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, samples)!.Value, precision: 10);
+        Assert.Equal(2.5m, _calculator.EstimateDailyUsage(cycle, QuotaKind.OtherModels, samples)!.Value, precision: 10);
+        Assert.Equal(25, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
         Assert.Null(_calculator.EstimateRunOutDayNumber(cycle, QuotaKind.OtherModels, samples));
+        Assert.Equal(62.5m, _calculator.ProjectedPercentAt(cycle, QuotaKind.OtherModels, cycle.NextRenewal, samples)!.Value, precision: 10);
     }
 
     [Fact]
     public void EstimateRunOutInstant_ProjectsFromLastTimestamp()
     {
-        var start = new DateTime(2026, 8, 2);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(start.AddDays(10), 50m, 50m)
+            SampleAt(start.AddDays(3), 15m, 15m)
         };
 
         var runOut = _calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples);
-        Assert.Equal(start.AddDays(20), runOut);
-        Assert.Equal(21, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal(start.AddDays(24.25), runOut);
+        Assert.Equal(25, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
     }
 
     [Fact]
-    public void EstimateRunOutInstant_ZeroOrNegativeRate_ReturnsNull()
+    public void EstimateRunOutInstant_EarlierSamplesDoNotChangeTheRate()
     {
-        var start = new DateTime(2026, 1, 1);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
-        var flat = new List<UsageSample>
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
+        var newestOnly = new List<UsageSample>
         {
-            SampleAt(start, 40m, 40m),
-            SampleAt(start.AddDays(9), 40m, 40m)
+            SampleAt(start.AddDays(3), 15m, 15m)
         };
-        var falling = new List<UsageSample>
+        var withHistory = new List<UsageSample>
         {
-            SampleAt(start, 50m, 50m),
-            SampleAt(start.AddDays(9), 20m, 20m)
+            SampleAt(start.AddHours(6), 12m, 1m),
+            SampleAt(start.AddDays(2), 14m, 9m),
+            SampleAt(start.AddDays(3), 15m, 15m)
         };
 
-        Assert.Equal(0m, _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, flat));
-        Assert.Null(_calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, flat));
-        Assert.True(_calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, falling) < 0m);
-        Assert.Null(_calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, falling));
+        Assert.Equal(
+            _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, newestOnly),
+            _calculator.EstimateDailyUsage(cycle, QuotaKind.CursorModels, withHistory));
+        Assert.Equal(
+            _calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, newestOnly),
+            _calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, withHistory));
+    }
+
+    [Fact]
+    public void EstimateRunOutInstant_BelowExpectedPace_ReturnsNull()
+    {
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
+        var samples = new List<UsageSample>
+        {
+            SampleAt(start.AddDays(14), 40m, 40m)
+        };
+
+        Assert.Null(_calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples));
+        Assert.True(_calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, cycle.NextRenewal, samples) < 100m);
     }
 
     [Fact]
@@ -253,14 +272,12 @@ public class CycleCalculatorTests
     [Fact]
     public void EstimateRunOutInstant_Hits100AtRenewal_ReturnsNull()
     {
-        var start = new DateTime(2026, 1, 1);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
-        var at = start.AddDays(15);
-        var linear = 100m * 15m / 31m;
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(at, linear, linear)
+            SampleAt(start.AddDays(14), 50m, 50m)
         };
 
         Assert.Null(_calculator.EstimateRunOutInstant(cycle, QuotaKind.CursorModels, samples));
@@ -289,17 +306,17 @@ public class CycleCalculatorTests
     [Fact]
     public void ProjectedPercent_AfterRunOut_ContinuesPast100()
     {
-        var start = new DateTime(2026, 1, 1);
-        var cycle = _calculator.GenerateCycleFromBounds(start, start.AddDays(31));
+        var cycle = FebruaryCycle();
+        var start = cycle.CycleStart;
         var samples = new List<UsageSample>
         {
             SampleAt(start, 0m, 0m),
-            SampleAt(start.AddDays(9), 50m, 50m)
+            SampleAt(start.AddDays(3), 15m, 15m)
         };
 
-        Assert.Equal(19, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
-        Assert.Equal(100m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(18), samples)!.Value, precision: 10);
-        Assert.True(_calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(19), samples) > 100m);
+        Assert.Equal(25, _calculator.EstimateRunOutDayNumber(cycle, QuotaKind.CursorModels, samples));
+        Assert.Equal(100m, _calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(24.25), samples)!.Value, precision: 10);
+        Assert.True(_calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, start.AddDays(25), samples) > 100m);
         Assert.True(_calculator.ProjectedPercentAt(cycle, QuotaKind.CursorModels, cycle.NextRenewal, samples) > 100m);
     }
 
@@ -322,6 +339,10 @@ public class CycleCalculatorTests
 
     private QuotaCycle MidnightCycle() =>
         _calculator.GenerateCycleFromBounds(new DateTime(2026, 1, 1), new DateTime(2026, 2, 1));
+
+    // 28 days, so EstimatePriorDays at the expected pace contributes exactly 25%.
+    private QuotaCycle FebruaryCycle() =>
+        _calculator.GenerateCycleFromBounds(new DateTime(2026, 2, 1), new DateTime(2026, 3, 1));
 
     private static UsageSample SampleAt(DateTime local, decimal cursor, decimal other)
     {

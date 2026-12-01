@@ -40,7 +40,7 @@ With **Update usage automatically** on, refreshes fall on a 1, 2, 4, 6, or 12 ho
 Three cards sit above the chart:
 
 - **Cycle start** and **Next renewal**. On the live cycle, the time remaining sits beside the renewal date.
-- A forecast for each model. Inside the cycle this is the run-out time. Above the dashed expected line it is when that line catches the reading. On or below the line it is the projected percent at renewal. On the live cycle, a date includes the wait beside it.
+- A forecast for each model. Inside the cycle this is the run-out time. When the reading is above the dashed expected line, a smaller line under it says when that line catches the reading if usage stops. With no run-out estimate, an above-line reading shows that catch-up time instead. On or below the line it is the projected percent at renewal. On the live cycle, a date includes the wait beside it.
 - **Last measure**: the newest sample in this cycle, with Cursor %, Other %, Expected usage %, and how far each series is from that pace.
 
 Previous and Next on the month heading move through stored cycles. Under that heading, `Cursor dd-MMM HH:mm` is the latest refresh. A red dot means the account is signed out or the refresh failed. Click it to open **Cursor account**. When a sync server is configured, **Sync server** and its last success time appear there too. A red dot means the last attempt failed. Click it to open **Sync Server**.
@@ -73,7 +73,7 @@ The window remembers its size, position, and maximized state. Informational labe
 - **Expected usage** on the chart is the dashed line from 0% at cycle start to 100% at the next renewal. Hover uses this line.
 - **Cursor** and **Other Models** are the measured samples.
 - **Expected** in a cycle CSV follows each sample, then paces the remaining quota to 100% at renewal.
-- **Estimated** is the round-dotted projection from the last sample toward renewal. Past the last sample, hover uses this line.
+- **Estimated** is the round-dotted projection from the last sample toward renewal. Past the last sample, hover uses this line. Its daily rate is your average pace since cycle start blended with seven days at the expected pace, so a burst early in the cycle or a quiet week does not swing the forecast. The run-out time and the projected percent at renewal use the same rate.
 
 Cursor Models and Other Models stay independent.
 

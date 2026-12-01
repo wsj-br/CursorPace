@@ -26,7 +26,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 553
+        "line": 569
       }
     ]
   },
@@ -57,7 +57,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 547
+        "line": 563
       }
     ]
   },
@@ -88,7 +88,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 465
+        "line": 481
       }
     ]
   },
@@ -158,11 +158,11 @@
       },
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 223
+        "line": 239
       },
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 228
+        "line": 244
       },
       {
         "file": "Views/MainWindow.axaml",
@@ -1622,7 +1622,7 @@
       },
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 185
+        "line": 201
       },
       {
         "file": "Views/UsageChartControl.axaml.cs",
@@ -1657,7 +1657,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 187
+        "line": 203
       },
       {
         "file": "Views/UsageChartControl.axaml.cs",
@@ -1692,7 +1692,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 189
+        "line": 205
       },
       {
         "file": "Views/UsageChartControl.axaml.cs",
@@ -1727,7 +1727,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 240
+        "line": 256
       }
     ]
   },
@@ -1758,7 +1758,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 241
+        "line": 257
       }
     ]
   },
@@ -1789,7 +1789,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 248
+        "line": 264
       }
     ]
   },
@@ -1820,7 +1820,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 249
+        "line": 265
       }
     ]
   },
@@ -1851,7 +1851,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 466
+        "line": 482
       }
     ]
   },
@@ -1882,7 +1882,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 467
+        "line": 483
       }
     ]
   },
@@ -1913,7 +1913,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 468
+        "line": 484
       }
     ]
   },
@@ -1944,7 +1944,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 470
+        "line": 486
       }
     ]
   },
@@ -2005,7 +2005,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 471
+        "line": 487
       }
     ]
   },
@@ -2036,7 +2036,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 502
+        "line": 518
       }
     ]
   },
@@ -2067,7 +2067,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 525
+        "line": 541
       }
     ]
   },
@@ -2098,7 +2098,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 527
+        "line": 543
       }
     ]
   },
@@ -2129,7 +2129,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 528
+        "line": 544
       }
     ]
   },
@@ -2160,7 +2160,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 535
+        "line": 551
       }
     ]
   },
@@ -2191,7 +2191,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 535
+        "line": 551
       }
     ]
   },
@@ -2222,7 +2222,38 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 551
+        "line": 567
+      }
+    ]
+  },
+  "6bed5cca": {
+    "source": "If usage stops, back on pace {0}",
+    "translated": {
+      "pt-BR": "Se o uso parar, de volta ao ritmo {0}",
+      "es": "Si el uso se detiene, recupera el ritmo {0}",
+      "de": "Wenn die Nutzung stoppt, wieder im Plan {0}",
+      "fr": "Si l'utilisation s'arrête, retour au rythme {0}",
+      "hi": "उपयोग बंद होने पर, गति पर वापस {0}",
+      "zh-Hans": "如果用量停止，恢复正常速度 {0}",
+      "ja": "使用を停止すると、{0}には元のペースに戻ります",
+      "ko": "사용이 중단되면, {0}에 정상 속도로 복귀합니다",
+      "zh-Hant": "如果停止使用，將於 {0} 恢復正常"
+    },
+    "models": {
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "fr": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "ViewModels/MainViewModel.cs",
+        "line": 869
       }
     ]
   },
@@ -2253,7 +2284,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 854
+        "line": 918
       }
     ]
   },
@@ -2284,7 +2315,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 875
+        "line": 924
       }
     ]
   },
@@ -2315,7 +2346,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 875
+        "line": 924
       }
     ]
   },
@@ -2346,7 +2377,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 881
+        "line": 930
       }
     ]
   },
@@ -2377,7 +2408,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 882
+        "line": 931
       }
     ]
   },
@@ -2408,7 +2439,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 889
+        "line": 938
       }
     ]
   },
@@ -2439,7 +2470,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 890
+        "line": 939
       }
     ]
   },
@@ -2470,7 +2501,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 897
+        "line": 946
       }
     ]
   },
@@ -2501,7 +2532,7 @@
     "locations": [
       {
         "file": "ViewModels/MainViewModel.cs",
-        "line": 898
+        "line": 947
       }
     ]
   },
@@ -3014,7 +3045,7 @@
       },
       {
         "file": "Views/MainWindow.axaml",
-        "line": 414
+        "line": 440
       },
       {
         "file": "Views/SettingsView.axaml",
@@ -3111,7 +3142,7 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 301
+        "line": 327
       }
     ]
   },
@@ -3142,11 +3173,11 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 433
+        "line": 459
       },
       {
         "file": "Views/MainWindow.axaml",
-        "line": 434
+        "line": 460
       }
     ]
   },
@@ -3177,11 +3208,11 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 456
+        "line": 482
       },
       {
         "file": "Views/MainWindow.axaml",
-        "line": 457
+        "line": 483
       }
     ]
   },
@@ -3212,7 +3243,7 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 467
+        "line": 493
       }
     ]
   },
@@ -3243,7 +3274,7 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 484
+        "line": 510
       },
       {
         "file": "Views/SettingsView.axaml",
@@ -3282,7 +3313,7 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 485
+        "line": 511
       }
     ]
   },
@@ -3313,11 +3344,11 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 506
+        "line": 532
       },
       {
         "file": "Views/MainWindow.axaml",
-        "line": 511
+        "line": 537
       },
       {
         "file": "Views/SettingsView.axaml",
@@ -3352,7 +3383,7 @@
     "locations": [
       {
         "file": "Views/MainWindow.axaml",
-        "line": 507
+        "line": 533
       }
     ]
   },

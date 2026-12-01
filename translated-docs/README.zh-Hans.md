@@ -10,7 +10,7 @@
 
 适用于 Windows、Linux 和 macOS 的桌面应用，用于跟踪计费周期内的 Cursor 模型配额。使用您的 Cursor 帐户登录以自动拉取用量。图表显示两个独立的百分比：**Cursor** 和 **其他模型**。
 
-虚线**预期用量**从周期开始时的0%到下次续订时的100%呈直线增长。Cursor 和其他模型遵循您的样本。独立的估算会预测每日消耗和耗尽。[QUICKSTART.md](QUICKSTART.zh-Hans.md)涵盖了图表、托盘和设置。
+虚线**预期用量**从周期开始的0%到下次续订的100%呈直线增长。Cursor 和 其他模型 遵循您的样本。一项单独的估算会根据您迄今为止的平均速度，预测每日消耗和耗尽时间，并向预期速度靠拢，以免一天的繁忙或一周的平静使其大幅波动。[QUICKSTART.md](QUICKSTART.zh-Hans.md) 涵盖了图表、托盘和设置。
 
 登录使用嵌入式原生 WebView（Windows 上为 WebView2，macOS 上为 WKWebView，Linux 上为 WebKitGTK）以及您的 Cursor 控制面板会话。没有官方的个人计划 API，也没有团队 API 密钥。
 

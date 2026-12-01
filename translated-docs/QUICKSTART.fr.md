@@ -38,9 +38,9 @@ Avec l'option **Mettre à jour l'utilisation automatiquement** activée, les act
 
 Trois cartes se trouvent au-dessus du graphique :
 
-- **Début du cycle** et **Prochain renouvellement**. Sur le cycle en cours, le temps restant est affiché à côté de la date de renouvellement.
-- Une prévision pour chaque modèle. Dans le cycle, c'est le temps d'épuisement. Au-dessus de la ligne pointillée d'utilisation prévue, c'est le moment où cette ligne atteint la lecture. Sur ou sous la ligne, c'est le pourcentage projeté au renouvellement. Sur le cycle en cours, une date inclut le temps d'attente à côté.
-- **Dernière mesure** : le plus récent échantillon de ce cycle, avec le % Cursor, le % Autre, le % Utilisation prévue, et l'écart de chaque série par rapport à ce rythme.
+- **Début du cycle** et **Prochain renouvellement**. Sur le cycle en cours, le temps restant s'affiche à côté de la date de renouvellement.
+- Une prévision pour chaque modèle. Dans le cycle, il s'agit du temps d'épuisement. Lorsque la lecture est au-dessus de la ligne prévue en pointillés, une ligne plus petite en dessous indique quand cette ligne rattrape la lecture si l'utilisation s'arrête. Sans estimation d'épuisement, une lecture au-dessus de la ligne indique plutôt ce temps de rattrapage. Sur ou sous la ligne, il s'agit du pourcentage projeté au renouvellement. Sur le cycle en cours, une date est accompagnée du temps d'attente.
+- **Dernière mesure** : l'échantillon le plus récent de ce cycle, avec Cursor %, Autre %, Utilisation prévue %, et l'écart de chaque série par rapport à ce rythme.
 
 Les boutons Précédent et Suivant sur l'en-tête du mois permettent de naviguer entre les cycles stockés. Sous cet en-tête, `Cursor dd-MMM HH:mm` est la dernière actualisation. Un point rouge signifie que le compte est déconnecté ou que l'actualisation a échoué. Cliquez dessus pour ouvrir **Compte Cursor**. Lorsqu'un serveur de synchronisation est configuré, **Serveur de synchronisation** et l'heure de sa dernière réussite apparaissent également. Un point rouge signifie que la dernière tentative a échoué. Cliquez dessus pour ouvrir **Serveur de synchronisation**.
 
@@ -69,10 +69,10 @@ La fenêtre mémorise sa taille, sa position et son état agrandi. Les étiquett
 
 ## Prévu et estimé
 
-- L'**Utilisation prévue** sur le graphique est la ligne en pointillés de 0 % au début du cycle à 100 % au prochain renouvellement. Le survol utilise cette ligne.
+- Sur le graphique, **Utilisation prévue** est la ligne pointillée de 0 % au début du cycle à 100 % au prochain renouvellement. Le survol utilise cette ligne.
 - **Cursor** et **Autres modèles** sont les échantillons mesurés.
-- **Prévu** dans un CSV de cycle suit chaque échantillon, puis ajuste le quota restant à 100 % au renouvellement.
-- **Estimé** est la projection en pointillés ronds du dernier échantillon vers le renouvellement. Après le dernier échantillon, le survol utilise cette ligne.
+- Dans un CSV de cycle, **Prévu** suit chaque échantillon, puis répartit le quota restant pour atteindre 100 % au renouvellement.
+- **Estimé** est la projection en pointillés ronds du dernier échantillon vers le renouvellement. Au-delà du dernier échantillon, le survol utilise cette ligne. Son taux quotidien est votre rythme moyen depuis le début du cycle, combiné à sept jours au rythme prévu, de sorte qu’un pic en début de cycle ou une semaine calme ne fait pas varier la prévision. Le délai d’épuisement et le pourcentage projeté au renouvellement utilisent le même taux.
 
 Modèles Cursor et Autres modèles restent indépendants.
 

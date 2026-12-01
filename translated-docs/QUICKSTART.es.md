@@ -38,9 +38,9 @@ Con **Actualizar uso automáticamente** activado, las actualizaciones se realiza
 
 Tres tarjetas se encuentran encima del gráfico:
 
-- **Inicio del ciclo** y **Próxima renovación**. En el ciclo actual, el tiempo restante se encuentra junto a la fecha de renovación.
-- Un pronóstico para cada modelo. Dentro del ciclo, este es el tiempo de agotamiento. Por encima de la línea de uso esperado discontinua, es cuando esa línea alcanza la lectura. Sobre o por debajo de la línea, es el porcentaje proyectado en la renovación. En el ciclo actual, una fecha incluye la espera a su lado.
-- **Última medición**: la muestra más reciente de este ciclo, con Cursor %, Otros %, Uso esperado %, y qué tan lejos está cada serie de ese ritmo.
+- **Inicio del ciclo** y **Próxima renovación**. En el ciclo actual, el tiempo restante se muestra junto a la fecha de renovación.
+- Un pronóstico para cada modelo. Dentro del ciclo, este es el tiempo de agotamiento. Cuando la lectura está por encima de la línea discontinua de uso esperado, una línea más pequeña debajo indica cuándo esa línea alcanza la lectura si el uso se detiene. Sin una estimación de agotamiento, una lectura por encima de la línea muestra ese tiempo de recuperación en su lugar. En o por debajo de la línea, es el porcentaje proyectado en la renovación. En el ciclo actual, una fecha incluye la espera junto a ella.
+- **Última medición**: la muestra más reciente en este ciclo, con Cursor %, Otros %, Uso esperado %, y qué tan lejos está cada serie de ese ritmo.
 
 Anterior y Siguiente en el encabezado del mes permiten navegar por los ciclos almacenados. Bajo ese encabezado, `Cursor dd-MMM HH:mm` es la última actualización. Un punto rojo significa que la cuenta ha cerrado sesión o que la actualización falló. Haz clic para abrir **Cuenta de Cursor**. Cuando se configura un servidor de sincronización, **Servidor de sincronización** y su última hora de éxito también aparecen allí. Un punto rojo significa que el último intento falló. Haz clic para abrir **Servidor de sincronización**.
 
@@ -69,10 +69,10 @@ La ventana recuerda su tamaño, posición y estado maximizado. Las etiquetas inf
 
 ## Esperado y estimado
 
-- **Uso esperado** en el gráfico es la línea discontinua desde el 0% al inicio del ciclo hasta el 100% en la próxima renovación. Al pasar el ratón se usa esta línea.
+- **El uso esperado** en el gráfico es la línea discontinua desde el 0% al inicio del ciclo hasta el 100% en la próxima renovación. Al pasar el ratón, se utiliza esta línea.
 - **Cursor** y **Otros modelos** son las muestras medidas.
-- **Esperado** en un CSV de ciclo sigue cada muestra, luego ajusta la cuota restante al 100% en la renovación.
-- **Estimado** es la proyección de puntos redondos desde la última muestra hacia la renovación. Después de la última muestra, al pasar el ratón se usa esta línea.
+- **Esperado** en un CSV del ciclo sigue a cada muestra, luego ajusta la cuota restante al 100% en la renovación.
+- **Estimado** es la proyección punteada desde la última muestra hacia la renovación. Pasada la última muestra, al pasar el ratón, se utiliza esta línea. Su tasa diaria es su ritmo promedio desde el inicio del ciclo, combinado con siete días al ritmo esperado, para que un pico al principio del ciclo o una semana tranquila no altere la previsión. El tiempo de agotamiento y el porcentaje proyectado en la renovación utilizan la misma tasa.
 
 Modelos de Cursor y Otros modelos permanecen independientes.
 

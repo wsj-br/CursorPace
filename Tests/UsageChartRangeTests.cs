@@ -216,7 +216,7 @@ public class UsageChartRangeTests
     {
         var cycle = MidnightCycle();
         var now = cycle.CycleStart.AddHours(12);
-        var sample = cycle.CycleStart.AddHours(6);
+        var sample = cycle.CycleStart;
         var document = _builder.Build(
             cycle,
             _calculator,

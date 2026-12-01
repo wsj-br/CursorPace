@@ -10,7 +10,7 @@
 
 Desktop-App für Windows, Linux und macOS, die das Cursor-Modellkontingent über einen Abrechnungszyklus hinweg verfolgt. Melden Sie sich mit Ihrem Cursor Konto an, um die Nutzung automatisch abzurufen. Das Diagramm zeigt zwei unabhängige Prozentsätze: **Cursor Modelle** und **Andere Modelle**.
 
-Die gestrichelte Linie für die **Erwartete Nutzung** ist ein geradliniger Verlauf von 0 % zu Beginn des Zyklus bis 100 % bei der nächsten Verlängerung. Cursor und Andere Modelle folgen Ihren Stichproben. Eine separate Schätzung prognostiziert den täglichen Verbrauch und das Aufbrauchen. [QUICKSTART.md](QUICKSTART.de.md) behandelt das Diagramm, den Infobereich und die Einstellungen.
+Die gestrichelte Linie für die **Erwartete Nutzung** stellt einen gleichmäßigen Verlauf von 0 % am Zyklusbeginn bis 100 % bei der nächsten Verlängerung dar. Cursor und Andere Modelle folgen Ihren Mustern. Eine separate Schätzung prognostiziert den täglichen Verbrauch und das Aufbrauchen basierend auf Ihrem bisherigen Durchschnittstempo, angepasst an das erwartete Tempo, damit ein einziger arbeitsreicher Tag oder eine ruhige Woche dies nicht aus dem Gleichgewicht bringt. [QUICKSTART.md](QUICKSTART.de.md) behandelt das Diagramm, das Tray und die Einstellungen.
 
 Die Anmeldung verwendet eine eingebettete native WebView (WebView2 unter Windows, WKWebView unter macOS, WebKitGTK unter Linux) und Ihre Cursor-Dashboard-Sitzung. Es gibt keine offizielle API für persönliche Pläne und keinen Team-API-Schlüssel.
 

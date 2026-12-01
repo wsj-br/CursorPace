@@ -10,7 +10,7 @@
 
 Aplicación de escritorio para Windows, Linux y macOS que rastrea la cuota de modelos de Cursor a lo largo de un ciclo de facturación. Inicie sesión con su cuenta de Cursor para obtener el uso automáticamente. El gráfico muestra dos porcentajes independientes: **Modelos de Cursor** y **Otros modelos**.
 
-La línea discontinua de **Uso esperado** es un ritmo constante del 0% al inicio del ciclo hasta el 100% en la próxima renovación. Cursor y Otros modelos siguen sus muestras. Una estimación separada proyecta el consumo diario y el agotamiento. [QUICKSTART.md](QUICKSTART.es.md) cubre el gráfico, la bandeja y la configuración.
+La línea discontinua de **Uso esperado** es un ritmo constante desde el 0% al inicio del ciclo hasta el 100% en la próxima renovación. Cursor y Otros modelos siguen sus muestras. Una estimación separada proyecta el consumo diario y el agotamiento a partir de su ritmo promedio hasta el momento, suavizado hacia el ritmo esperado para que un día ajetreado o una semana tranquila no lo alteren. [QUICKSTART.md](QUICKSTART.es.md) cubre el gráfico, la bandeja y la configuración.
 
 Iniciar sesión utiliza un WebView nativo incrustado (WebView2 en Windows, WKWebView en macOS, WebKitGTK en Linux) y tu sesión del panel de control de Cursor. No hay API oficial para planes personales y ninguna clave de API de equipo.
 

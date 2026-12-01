@@ -38,8 +38,8 @@ Wenn **Nutzung automatisch aktualisieren** aktiviert ist, erfolgen Aktualisierun
 
 Drei Karten befinden sich über dem Diagramm:
 
-- **Zyklusbeginn** und **Nächste Verlängerung**. Im aktuellen Zyklus wird die verbleibende Zeit neben dem Verlängerungsdatum angezeigt.
-- Eine Prognose für jedes Modell. Innerhalb des Zyklus ist dies die Laufzeit. Oberhalb der gestrichelten erwarteten Linie ist es der Zeitpunkt, zu dem diese Linie den Messwert erreicht. Auf oder unter der Linie ist es der prognostizierte Prozentsatz bei der Verlängerung. Im aktuellen Zyklus enthält ein Datum die daneben liegende Wartezeit.
+- **Zyklusbeginn** und **Nächste Verlängerung**. Im aktiven Zyklus wird die verbleibende Zeit neben dem Verlängerungsdatum angezeigt.
+- Eine Prognose für jedes Modell. Innerhalb des Zyklus ist dies die Restlaufzeit. Wenn der Messwert über der gestrichelten erwarteten Linie liegt, zeigt eine kleinere Linie darunter an, wann diese Linie den Messwert einholt, falls die Nutzung stoppt. Ohne eine Schätzung der Restlaufzeit zeigt ein Messwert über der Linie stattdessen diese Aufholzeit an. Auf oder unter der Linie ist es der prognostizierte Prozentsatz bei der Verlängerung. Im aktiven Zyklus enthält ein Datum die Wartezeit daneben.
 - **Letzte Messung**: die neueste Stichprobe in diesem Zyklus, mit Cursor %, Andere %, Erwartete Nutzung % und wie weit jede Serie von diesem Tempo entfernt ist.
 
 „Zurück“ und „Weiter“ in der Monatsüberschrift bewegen sich durch gespeicherte Zyklen. Unter dieser Überschrift ist `Cursor dd-MMM HH:mm` die letzte Aktualisierung. Ein roter Punkt bedeutet, dass das Konto abgemeldet ist oder die Aktualisierung fehlgeschlagen ist. Klicken Sie darauf, um **Cursor Konto** zu öffnen. Wenn ein Sync-Server konfiguriert ist, werden dort auch **Sync-Server** und die letzte Erfolgszeit angezeigt. Ein roter Punkt bedeutet, dass der letzte Versuch fehlgeschlagen ist. Klicken Sie darauf, um **Sync-Server** zu öffnen.
@@ -69,10 +69,10 @@ Das Fenster merkt sich seine Größe, Position und den maximierten Zustand. Info
 
 ## Erwartet und geschätzt
 
-- **Erwartete Nutzung** im Diagramm ist die gestrichelte Linie von 0 % beim Zyklusbeginn bis 100 % bei der nächsten Verlängerung. Beim Überfahren mit der Maus wird diese Linie verwendet.
-- **Cursor** und **Andere Modelle** sind die gemessenen Stichproben.
-- **Erwartet** in einer Zyklus-CSV folgt jeder Stichprobe und passt dann das verbleibende Kontingent auf 100 % bei der Verlängerung an.
-- **Geschätzt** ist die rund-gepunktete Projektion von der letzten Stichprobe zur Verlängerung. Nach der letzten Stichprobe wird beim Überfahren mit der Maus diese Linie verwendet.
+- **Erwartete Nutzung** im Diagramm ist die gestrichelte Linie von 0 % beim Zyklusbeginn bis 100 % bei der nächsten Verlängerung. Beim Darüberfahren wird diese Linie verwendet.
+- **Cursor** und **Andere Modelle** sind die gemessenen Proben.
+- **Erwartet** in einer Zyklus-CSV folgt jeder Probe und gleicht dann das verbleibende Kontingent auf 100 % bei der Verlängerung an.
+- **Geschätzt** ist die punktierte Projektion von der letzten Probe bis zur Verlängerung. Nach der letzten Probe wird diese Linie beim Darüberfahren verwendet. Ihre Tagesrate ist Ihr durchschnittliches Tempo seit Zyklusbeginn, kombiniert mit sieben Tagen im erwarteten Tempo, sodass ein früher Anstieg im Zyklus oder eine ruhige Woche die Prognose nicht beeinflusst. Die Laufzeit und der prognostizierte Prozentsatz bei der Verlängerung verwenden dieselbe Rate.
 
 Cursor Modelle und Andere Modelle bleiben unabhängig.
 

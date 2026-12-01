@@ -10,7 +10,7 @@
 
 Application de bureau pour Windows, Linux et macOS qui suit le quota de modèles Cursor sur un cycle de facturation. Connectez-vous avec votre compte Cursor pour récupérer automatiquement l'utilisation. Le graphique affiche deux pourcentages indépendants : **Modèles Cursor** et **Autres modèles**.
 
-La ligne pointillée **Utilisation prévue** représente un rythme linéaire de 0 % au début du cycle à 100 % au prochain renouvellement. Cursor et les autres modèles suivent vos échantillons. Une estimation distincte projette la consommation quotidienne et l'épuisement. [QUICKSTART.md](QUICKSTART.fr.md) couvre le graphique, la zone de notification et les paramètres.
+La ligne en pointillés **Utilisation prévue** représente une progression linéaire de 0 % au début du cycle à 100 % au prochain renouvellement. Cursor et Autres modèles suivent vos échantillons. Une estimation distincte projette la consommation quotidienne et l'épuisement à partir de votre rythme moyen jusqu'à présent, atténuée vers le rythme prévu afin qu'une journée chargée ou une semaine calme ne la fasse pas fluctuer. [QUICKSTART.md](QUICKSTART.fr.md) couvre le graphique, le plateau et les paramètres.
 
 La connexion utilise un WebView natif intégré (WebView2 sur Windows, WKWebView sur macOS, WebKitGTK sur Linux) et votre session de tableau de bord Cursor. Il n'y a pas d'API officielle pour les plans personnels ni de clé d'API d'équipe.
 

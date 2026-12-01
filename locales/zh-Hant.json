@@ -69,6 +69,7 @@
   "Cursor account (connected)": "Cursor 帳戶 (已連線)",
   "Cursor account (disconnected)": "Cursor 帳戶 (已中斷連線)",
   "Copyright © 2026 Waldemar Scudeller Jr.": "版權所有 © 2026 Waldemar Scudeller Jr.",
+  "If usage stops, back on pace {0}": "如果停止使用，將於 {0} 恢復正常",
   "Expected usage reaches {0} then, if this reading stays at {0}.": "如果此讀數維持在 {0}，則預計用量屆時將達到 {0}。",
   "now": "現在",
   "in {0}": "在 {0}",

@@ -39,8 +39,8 @@ Com **Atualizar uso automaticamente** ativado, as atualizações ocorrem a cada 
 Três cartões ficam acima do gráfico:
 
 - **Início do ciclo** e **Próxima renovação**. No ciclo ativo, o tempo restante fica ao lado da data de renovação.
-- Uma previsão para cada modelo. Dentro do ciclo, este é o tempo de esgotamento. Acima da linha tracejada de uso esperado, é quando essa linha atinge a leitura. Na linha ou abaixo dela, é a porcentagem projetada na renovação. No ciclo ativo, uma data inclui a espera ao lado dela.
-- **Última medição**: a amostra mais recente neste ciclo, com Cursor %, Outros %, Uso esperado %, e quão distante cada série está desse ritmo.
+- Uma previsão para cada modelo. Dentro do ciclo, este é o tempo de esgotamento. Quando a leitura está acima da linha tracejada de uso esperado, uma linha menor abaixo dela indica quando essa linha alcança a leitura se o uso parar. Sem uma estimativa de esgotamento, uma leitura acima da linha mostra esse tempo de recuperação em vez disso. Na linha ou abaixo dela, é a porcentagem projetada na renovação. No ciclo ativo, uma data inclui a espera ao lado dela.
+- **Última medição**: a amostra mais recente neste ciclo, com Cursor %, Outros %, Uso esperado %, e o quão longe cada série está desse ritmo.
 
 Anterior e Próximo no cabeçalho do mês navegam pelos ciclos armazenados. Sob esse cabeçalho, `Cursor dd-MMM HH:mm` é a atualização mais recente. Um ponto vermelho significa que a conta está desconectada ou a atualização falhou. Clique nele para abrir **Conta Cursor**. Quando um servidor de sincronização é configurado, **Servidor de Sincronização** e seu último horário de sucesso também aparecem lá. Um ponto vermelho significa que a última tentativa falhou. Clique nele para abrir **Servidor de Sincronização**.
 
@@ -69,10 +69,10 @@ A janela lembra seu tamanho, posição e estado maximizado. Os rótulos informat
 
 ## Esperado e estimado
 
-- **Uso esperado** no Gráfico é a linha tracejada de 0% no Início do ciclo a 100% na Próxima renovação. O passar do mouse usa esta linha.
+- **Uso esperado** no gráfico é a linha tracejada de 0% no início do ciclo até 100% na próxima renovação. O passar do mouse usa esta linha.
 - **Cursor** e **Outros Modelos** são as amostras medidas.
 - **Esperado** em um CSV de ciclo segue cada amostra, então ajusta a cota restante para 100% na renovação.
-- **Estimado** é a projeção pontilhada da última amostra em direção à renovação. Após a última amostra, o passar do mouse usa esta linha.
+- **Estimado** é a projeção de pontos redondos da última amostra em direção à renovação. Após a última amostra, o passar do mouse usa esta linha. Sua taxa diária é o seu ritmo médio desde o início do ciclo, combinado com sete dias no ritmo esperado, para que um pico no início do ciclo ou uma semana tranquila não altere a previsão. O tempo de esgotamento e a porcentagem projetada na renovação usam a mesma taxa.
 
 Modelos Cursor e Outros Modelos permanecem independentes.
 
