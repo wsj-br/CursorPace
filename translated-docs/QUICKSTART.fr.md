@@ -18,7 +18,7 @@ Téléchargez une version depuis la page des versions de ce dépôt.
 
 ## Première exécution
 
-L'option **Démarrer dans la zone de notification** est activée par défaut, de sorte que le premier lancement peut n'afficher que l'icône de la zone de notification. Ouvrez la fenêtre à partir de cette icône, ou lancez avec `--show`.
+**Démarrer dans la zone de notification** est activée par défaut, donc le premier lancement peut n'afficher que l'icône de la zone de notification. Ouvrez la fenêtre à partir de cette icône, ou lancez avec `--show`. Sous Linux, le lanceur du menu du bureau ouvre directement la fenêtre.
 
 1. Choisissez **Se connecter**.
 2. Terminez la connexion Google, GitHub ou l'authentification à deux facteurs dans la fenêtre intégrée. Elle se ferme lorsque Cursor accepte la session. Si vous voyez déjà votre compte, choisissez **Continuer**.
@@ -133,6 +133,8 @@ Quittez depuis le menu de la zone de notification. Sous Windows, désinstallez *
 **Un serveur de synchronisation local est inaccessible sur macOS.** Consultez [Solutions de contournement pour la synchronisation locale sur macOS](#macos-local-sync-workarounds).
 
 **L'icône de la barre d'état système ou de la barre des tâches est manquante.** Ouvrez le débordement des notifications. Sous Linux, redémarrez l'application pour qu'elle puisse écrire `~/.local/share/applications/CursorPace.desktop`. Si l'icône de la barre des tâches est toujours un engrenage générique, déconnectez-vous une fois, ou sous X11, appuyez sur Alt+F2, tapez `r`, puis appuyez sur Entrée.
+
+**Le bouton Ouvrir d'AppManager ne fait rien (Linux).** Les versions antérieures pouvaient supprimer le lanceur qu'AppManager avait enregistré. Mettez à jour CursorPace via AppManager afin qu'il puisse enregistrer le lanceur actuel.
 
 **Les Paramètres ne sont pas enregistrés, ou le pourcentage d'aujourd'hui semble incorrect.** Confirmez que vous pouvez écrire dans le dossier de Données. Si `settings.corrupt.json` existe, supprimez-le ainsi que `settings.json` pour réinitialiser. Vérifiez ensuite l'horloge et choisissez **Actualiser**.
 

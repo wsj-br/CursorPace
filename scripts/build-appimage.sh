@@ -84,7 +84,7 @@ if [[ ! -f "$PUBLISHED_BIN" ]]; then
   exit 1
 fi
 
-DESKTOP_SOURCE="$REPO_ROOT/packaging/cursor-pace.desktop"
+DESKTOP_SOURCE="$REPO_ROOT/packaging/CursorPace.desktop"
 ICON_SOURCE="$REPO_ROOT/Assets/cursor_pace.png"
 APPDATA_SOURCE="$REPO_ROOT/packaging/io.github.wsj_br.CursorPace.appdata.xml"
 if [[ ! -f "$DESKTOP_SOURCE" ]]; then

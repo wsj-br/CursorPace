@@ -31,7 +31,7 @@ Sign in uses an embedded native WebView (WebView2 on Windows, WKWebView on macOS
 2. **Windows**: run the installer. If SmartScreen warns that the app is unsigned, choose **More info**, then **Run anyway**. If WebView2 Runtime is missing, open the download page the installer offers.
 3. **Linux**: make the AppImage executable (`chmod +x`), then run it. First launch may take a moment while the bundle extracts. On Debian or Ubuntu, `sudo apt install ./CursorPace-*.deb` installs the package and pulls GTK/WebKit dependencies.
 4. **macOS**: open the DMG, drag `CursorPace.app` to Applications, then open it. If Gatekeeper blocks the unsigned app, right-click **Open** once, then choose **Open Anyway** in **System Settings → Privacy & Security**.
-5. Sign in to Cursor. If **Start in notification tray** is on (the default), open the window from the tray icon first, or launch with `--show`.
+5. Sign in to Cursor. On Linux, the desktop menu launcher opens the window directly. If you start the executable and it opens in the notification tray, open the window from the tray icon or launch with `--show`.
 
 See [QUICKSTART.md](QUICKSTART.md) for first-run setup, Cursor account sign-in, the usage chart, tray behavior, and troubleshooting.
 

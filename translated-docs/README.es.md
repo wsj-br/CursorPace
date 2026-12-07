@@ -31,7 +31,7 @@ Iniciar sesión utiliza un WebView nativo incrustado (WebView2 en Windows, WKWeb
 2. **Windows**: ejecute el instalador. Si SmartScreen advierte que la aplicación no está firmada, elija **Más información** y luego **Ejecutar de todos modos**. Si falta WebView2 Runtime, abra la página de descarga que ofrece el instalador.
 3. **Linux**: haga que el AppImage sea ejecutable (`chmod +x`) y luego ejecútelo. El primer inicio puede tardar un momento mientras se extrae el paquete. En Debian o Ubuntu, `sudo apt install ./CursorPace-*.deb` instala el paquete y extrae las dependencias de GTK/WebKit.
 4. **macOS**: abra el DMG, arrastre `CursorPace.app` a Aplicaciones y luego ábralo. Si Gatekeeper bloquea la aplicación sin firmar, haga clic derecho en **Abrir** una vez y luego elija **Abrir de todos modos** en **Configuración del sistema → Privacidad y seguridad**.
-5. Inicie sesión en Cursor. Si **Iniciar en la bandeja de notificaciones** está activado (el valor predeterminado), abra primero la ventana desde el icono de la bandeja o inicie con `--show`.
+5. Iniciar sesión en Cursor. En Linux, el lanzador del menú de escritorio abre la ventana directamente. Si inicias el ejecutable y se abre en la bandeja de notificaciones, abre la ventana desde el icono de la bandeja o inicia con `--show`.
 
 Consulte [QUICKSTART.md](QUICKSTART.es.md) para la configuración inicial, el inicio de sesión en la cuenta de Cursor, el gráfico de uso, el comportamiento de la bandeja y la resolución de problemas.
 

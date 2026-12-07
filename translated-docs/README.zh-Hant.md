@@ -31,7 +31,7 @@
 2. **Windows**：執行安裝程式。如果 SmartScreen 警告應用程式未簽署，請選擇 **更多資訊**，然後選擇 **仍要執行**。如果缺少 WebView2 Runtime，請開啟安裝程式提供的下載頁面。
 3. **Linux**：將 AppImage 設為可執行檔 (`chmod +x`)，然後執行它。首次啟動時，捆綁包解壓縮可能需要一些時間。在 Debian 或 Ubuntu 上，`sudo apt install ./CursorPace-*.deb` 會安裝套件並提取 GTK/WebKit 依賴項。
 4. **macOS**：開啟 DMG，將 `CursorPace.app` 拖曳到「應用程式」資料夾，然後開啟它。如果 Gatekeeper 阻止未簽署的應用程式，請右鍵點擊 **開啟** 一次，然後在 **系統設定 → 隱私權與安全性** 中選擇 **仍要開啟**。
-5. 登入 Cursor。如果 **在通知區域中開始** 已開啟 (預設值)，請先從通知區域圖示開啟視窗，或使用 `--show` 啟動。
+5. 登入 Cursor。在 Linux 上，桌面選單啟動器會直接開啟視窗。如果您啟動可執行檔且它開啟在通知區域，請從托盤圖示開啟視窗或使用 `--show` 啟動。
 
 請參閱 [QUICKSTART.md](QUICKSTART.zh-Hant.md) 以了解首次執行設定、Cursor 帳戶登入、用量圖表、通知區域行為和疑難排解。
 

@@ -18,7 +18,7 @@ CursorPace 的最终用户指南。有关从源代码构建的信息，请参阅
 
 ## 首次运行
 
-**在通知托盘中运行** 默认开启，因此首次启动可能只显示托盘图标。从该图标打开窗口，或使用 `--show` 启动。
+**在通知托盘中运行** 默认开启，因此首次启动时可能只显示托盘图标。从该图标打开窗口，或使用 `--show` 启动。在 Linux 上，桌面菜单启动器会直接打开窗口。
 
 1. 选择 **登录**。
 2. 在嵌入式窗口中完成 Google、GitHub 或双重身份验证登录。当 Cursor 接受会话时，它会自动关闭。如果您已看到您的帐户，请选择 **继续**。
@@ -133,6 +133,8 @@ macOS:   ~/Library/Application Support/CursorPace/
 **macOS 上无法访问本地同步服务器。** 请参阅[macOS 本地同步解决方案](#macos-local-sync-workarounds)。
 
 **托盘或任务栏图标不见了。** 打开通知溢出区域。在 Linux 上，重启应用，使其能够写入 `~/.local/share/applications/CursorPace.desktop`。如果任务栏图标仍然是通用齿轮图标，请注销一次，或者在 X11 上按 Alt+F2，输入 `r`，然后按 Enter。
+
+**AppManager 的“打开”按钮不起作用（Linux）。** 较旧的版本可能会删除 AppManager 注册的启动器。通过 AppManager 更新 CursorPace，以便它能够注册当前的启动器。
 
 **设置未保存，或今天的百分比看起来不对。** 确认您可以写入数据文件夹。如果 `settings.corrupt.json` 存在，请删除它和 `settings.json` 以重置。然后检查时钟并选择**刷新**。
 

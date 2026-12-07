@@ -153,7 +153,7 @@ CursorPace/
 │   └── CursorPace.Tests.csproj
 ├── setup.iss                    # Inno Setup (Windows only; checks WebView2 Runtime)
 ├── packaging/
-│   ├── cursor-pace.desktop      # StartupWMClass=CursorPace matches X11 WmClass
+│   ├── CursorPace.desktop       # Desktop ID and StartupWMClass match X11 WmClass
 │   └── io.github.wsj_br.CursorPace.appdata.xml
 ├── scripts/
 │   ├── build.ps1 / build.sh
@@ -401,7 +401,7 @@ Do not resurrect a `HasPersistedProfile`-style check that treats the WebView pro
 
 **Taskbar icon missing (Linux)**
 
-GNOME matches the window via `WM_CLASS` / `StartupWMClass`, not `_NET_WM_ICON`. `LinuxDesktopIntegration` writes `~/.local/share/applications/CursorPace.desktop` (id `CursorPace`, matching `X11PlatformOptions.WmClass`) with an absolute `Icon=` path to the PNG. A themed `Icon=cursor-pace` name is not enough: GTK's icon cache often misses a newly copied hicolor file and the taskbar shows the generic gear. Do not set `ShowInTaskbar` to false while restoring window position: Mutter keeps the window off the taskbar after that.
+GNOME matches the window via `WM_CLASS` / `StartupWMClass`, not `_NET_WM_ICON`. `LinuxDesktopIntegration` provides `~/.local/share/applications/CursorPace.desktop` (matching `X11PlatformOptions.WmClass`) with an absolute `Icon=` path when no user launcher is already installed. The AppImage and Debian packages use the same desktop ID. Leave manager-installed launchers intact, including the former `cursor-pace.desktop` ID. Both the packaged and generated launchers use `--show`; the separate XDG autostart entry follows the tray setting. Do not set `ShowInTaskbar` to false while restoring window position: Mutter keeps the window off the taskbar after that.
 
 **Dock icon is the generic exec file (macOS)**
 

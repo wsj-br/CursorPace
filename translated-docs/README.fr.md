@@ -31,7 +31,7 @@ La connexion utilise un WebView natif intégré (WebView2 sur Windows, WKWebView
 2. **Windows** : exécutez l'installateur. Si SmartScreen avertit que l'application n'est pas signée, choisissez **Plus d'informations**, puis **Exécuter quand même**. Si WebView2 Runtime est manquant, ouvrez la page de téléchargement proposée par l'installateur.
 3. **Linux** : rendez l'AppImage exécutable (`chmod +x`), puis exécutez-la. Le premier lancement peut prendre un moment pendant l'extraction du paquet. Sur Debian ou Ubuntu, `sudo apt install ./CursorPace-*.deb` installe le paquet et tire les dépendances GTK/WebKit.
 4. **macOS** : ouvrez le DMG, faites glisser `CursorPace.app` vers Applications, puis ouvrez-le. Si Gatekeeper bloque l'application non signée, faites un clic droit sur **Ouvrir** une fois, puis choisissez **Ouvrir quand même** dans **Réglages Système → Confidentialité et sécurité**.
-5. Connectez-vous à Cursor. Si **Démarrer dans la zone de notification** est activé (par défaut), ouvrez d'abord la fenêtre depuis l'icône de la zone de notification, ou lancez avec `--show`.
+5. Se connecter à Cursor. Sous Linux, le lanceur d'applications du bureau ouvre la fenêtre directement. Si vous démarrez l'exécutable et qu'il s'ouvre dans la zone de notification, ouvrez la fenêtre depuis l'icône de la zone de notification ou lancez-le avec `--show`.
 
 Consultez [QUICKSTART.md](QUICKSTART.fr.md) pour la configuration initiale, la connexion au compte Cursor, le graphique d'utilisation, le comportement de la zone de notification et le dépannage.
 

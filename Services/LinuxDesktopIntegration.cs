@@ -44,6 +44,17 @@ public static class LinuxDesktopIntegration
         ArgumentException.ThrowIfNullOrWhiteSpace(iconDestinationPath);
         ArgumentException.ThrowIfNullOrWhiteSpace(execPath);
 
+        var desktopPath = Path.Combine(applicationsDirectory, DesktopFileName);
+        var legacyPath = Path.Combine(applicationsDirectory, LegacyDesktopFileName);
+        // Older AppImages were integrated under the lowercase ID. A launcher
+        // installed by an AppImage manager may also contain user customizations.
+        if (File.Exists(legacyPath))
+            return;
+
+        var replacing = File.Exists(desktopPath);
+        if (replacing && !IsGeneratedEntry(File.ReadAllText(desktopPath), iconDestinationPath))
+            return;
+
         var installedIcon = false;
         if (!string.IsNullOrWhiteSpace(iconSourcePath) && File.Exists(iconSourcePath))
         {
@@ -56,25 +67,48 @@ public static class LinuxDesktopIntegration
         }
 
         Directory.CreateDirectory(applicationsDirectory);
-        File.WriteAllText(
-            Path.Combine(applicationsDirectory, DesktopFileName),
-            BuildDesktopEntry(execPath, installedIcon ? iconDestinationPath : IconName));
-
-        var legacy = Path.Combine(applicationsDirectory, LegacyDesktopFileName);
-        if (File.Exists(legacy))
-            File.Delete(legacy);
+        var contents = BuildDesktopEntry(execPath, installedIcon ? iconDestinationPath : IconName);
+        var temporaryPath = Path.Combine(applicationsDirectory, $".{DesktopFileName}.{Guid.NewGuid():N}.tmp");
+        try
+        {
+            File.WriteAllText(temporaryPath, contents);
+            File.Move(temporaryPath, desktopPath, overwrite: replacing);
+        }
+        finally
+        {
+            File.Delete(temporaryPath);
+        }
     }
 
-    public static string BuildDesktopEntry(string execPath, string iconPath)
+    private static bool IsGeneratedEntry(string contents, string iconDestinationPath)
+    {
+        var registeredPath = LinuxStartupRegistration.TryGetRegisteredExecutable(contents);
+        if (string.IsNullOrEmpty(registeredPath))
+            return false;
+
+        // Compare the entire template so edited entries are left alone.
+        // Older CursorPace-generated launchers had no --show argument.
+        return MatchesTemplate(iconDestinationPath) || MatchesTemplate(IconName);
+
+        bool MatchesTemplate(string iconPath) =>
+            contents == BuildDesktopEntry(registeredPath, iconPath) ||
+            contents == BuildDesktopEntry(registeredPath, iconPath, legacyFormat: true);
+    }
+
+    public static string BuildDesktopEntry(string execPath, string iconPath) =>
+        BuildDesktopEntry(execPath, iconPath, legacyFormat: false);
+
+    private static string BuildDesktopEntry(string execPath, string iconPath, bool legacyFormat)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(execPath);
         ArgumentException.ThrowIfNullOrWhiteSpace(iconPath);
+        var args = legacyFormat ? string.Empty : $" {LaunchMode.ShowArgument}";
         return $"""
             [Desktop Entry]
             Type=Application
             Name=CursorPace
             Comment=Track Cursor quota across a billing cycle
-            Exec="{execPath}"
+            Exec="{execPath}"{args}
             TryExec={execPath}
             Icon={iconPath}
             StartupWMClass={StartupWmClass}

@@ -31,7 +31,7 @@ O login usa um WebView nativo incorporado (WebView2 no Windows, WKWebView no mac
 2. **Windows**: execute o instalador. Se o SmartScreen avisar que o aplicativo não está assinado, escolha **Mais informações** e depois **Executar mesmo assim**. Se o WebView2 Runtime estiver faltando, abra a página de download que o instalador oferece.
 3. **Linux**: torne o AppImage executável (`chmod +x`), depois execute-o. O primeiro lançamento pode demorar um pouco enquanto o pacote é extraído. No Debian ou Ubuntu, `sudo apt install ./CursorPace-*.deb` instala o pacote e puxa as dependências GTK/WebKit.
 4. **macOS**: abra o DMG, arraste `CursorPace.app` para Aplicativos, depois abra-o. Se o Gatekeeper bloquear o aplicativo não assinado, clique com o botão direito em **Abrir** uma vez, depois escolha **Abrir Mesmo Assim** em **Ajustes do Sistema → Privacidade e Segurança**.
-5. Faça login no Cursor. Se **Iniciar na bandeja de notificação** estiver ativado (o padrão), abra a janela a partir do ícone da bandeja primeiro, ou inicie com `--show`.
+5. Entrar no Cursor. No Linux, o iniciador do menu da área de trabalho abre a janela diretamente. Se você iniciar o executável e ele abrir na bandeja de notificações, abra a janela a partir do ícone da bandeja ou inicie com `--show`.
 
 Consulte [QUICKSTART.md](QUICKSTART.pt-BR.md) para configuração inicial, login na conta Cursor, o gráfico de uso, comportamento da bandeja e solução de problemas.
 

@@ -31,7 +31,7 @@ Die Anmeldung verwendet eine eingebettete native WebView (WebView2 unter Windows
 2. **Windows**: Führen Sie das Installationsprogramm aus. Wenn SmartScreen warnt, dass die App nicht signiert ist, wählen Sie **Weitere Informationen** und dann **Trotzdem ausführen**. Wenn die WebView2 Runtime fehlt, öffnen Sie die vom Installationsprogramm angebotene Download-Seite.
 3. **Linux**: Machen Sie das AppImage ausführbar (`chmod +x`) und führen Sie es dann aus. Der erste Start kann einen Moment dauern, während das Bundle extrahiert wird. Unter Debian oder Ubuntu installiert `sudo apt install ./CursorPace-*.deb` das Paket und zieht GTK/WebKit-Abhängigkeiten.
 4. **macOS**: Öffnen Sie das DMG, ziehen Sie `CursorPace.app` in den Ordner „Programme“ und öffnen Sie es dann. Wenn Gatekeeper die unsignierte App blockiert, klicken Sie einmal mit der rechten Maustaste auf **Öffnen** und wählen Sie dann **Trotzdem öffnen** in den **Systemeinstellungen → Datenschutz & Sicherheit**.
-5. Melden Sie sich bei Cursor an. Wenn **Im Infobereich starten** aktiviert ist (Standard), öffnen Sie das Fenster zuerst über das Infobereichsymbol oder starten Sie es mit `--show`.
+5. Bei Cursor anmelden. Unter Linux öffnet der Starter im Desktop-Menü das Fenster direkt. Wenn Sie die ausführbare Datei starten und diese sich im Benachrichtigungsbereich öffnet, öffnen Sie das Fenster über das Tray-Symbol oder starten Sie es mit `--show`.
 
 Siehe [QUICKSTART.md](QUICKSTART.de.md) für die Ersteinrichtung, die Anmeldung beim Cursor Konto, das Nutzungsdiagramm, das Verhalten des Infobereichs und die Fehlerbehebung.
 

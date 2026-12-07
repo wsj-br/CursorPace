@@ -2,7 +2,7 @@
 Type=Application
 Name=CursorPace
 Comment=Track Cursor quota across a billing cycle
-Exec=CursorPace
+Exec=CursorPace --show
 Icon=cursor-pace
 StartupWMClass=CursorPace
 Categories=Utility;

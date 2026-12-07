@@ -18,7 +18,7 @@ Baixe uma compilação na página de Lançamentos deste repositório.
 
 ## Primeira execução
 
-**Iniciar na bandeja de notificação** está ativado por padrão, então o primeiro lançamento pode mostrar apenas o ícone da bandeja. Abra a janela a partir desse ícone, ou inicie com `--show`.
+**Iniciar na bandeja de notificação** está ativado por padrão, portanto, o primeiro lançamento pode mostrar apenas o ícone da bandeja. Abra a janela a partir desse ícone, ou inicie com `--show`. No Linux, o iniciador do menu da área de trabalho abre a janela diretamente.
 
 1. Escolha **Fazer login**.
 2. Conclua o login do Google, GitHub ou de dois fatores na janela incorporada. Ela se fecha quando o Cursor aceita a sessão. Se você já vir sua conta, escolha **Continuar**.
@@ -133,6 +133,8 @@ Saia pelo menu da bandeja. No Windows, desinstale **CursorPace** de **Aplicativo
 **Um servidor de sincronização local está inacessível no macOS.** Consulte [soluções alternativas para sincronização local no macOS](#macos-local-sync-workarounds).
 
 **O ícone da bandeja ou da barra de tarefas está faltando.** Abra a área de notificação estendida. No Linux, reinicie o aplicativo para que ele possa gravar `~/.local/share/applications/CursorPace.desktop`. Se o ícone da barra de tarefas ainda for uma engrenagem genérica, faça logout uma vez, ou no X11 pressione Alt+F2, digite `r` e pressione Enter.
+
+**O botão Abrir do AppManager não faz nada (Linux).** Versões mais antigas podiam excluir o iniciador que o AppManager registrou. Atualize o CursorPace através do AppManager para que ele possa registrar o iniciador atual.
 
 **As Configurações não estão sendo salvas, ou a porcentagem de hoje parece errada.** Confirme se você pode gravar na pasta de dados. Se `settings.corrupt.json` existir, exclua-o e `settings.json` para redefinir. Em seguida, verifique o relógio e escolha **Atualizar**.
 

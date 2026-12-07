@@ -3,7 +3,7 @@
 
 #define MyAppName "CursorPace"
 #ifndef MyAppVersion
-#define MyAppVersion "0.4.0"
+#define MyAppVersion "0.4.1"
 #endif
 #define MyAppPublisher "CursorPace"
 #define MyAppExeName "CursorPace.exe"

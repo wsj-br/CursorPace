@@ -8,6 +8,10 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-07
+
+- **Fixed**: install - Linux packages and CursorPace use the same `CursorPace.desktop` launcher ID. CursorPace preserves launchers installed by AppImage managers, and the new desktop launcher opens the window even when tray startup is enabled.
+
 ## [0.4.0] - 2026-12-01
 
 - **Changed**: estimates - daily burn, run-out, and the projected percent at renewal now use the average pace since cycle start blended with seven days at the expected pace (`CycleCalculator.EstimatePriorDays`), replacing Theil-Sen. On real usage history, Theil-Sen's median slope was dragged down by quiet days between bursts and predicted renewal percents far too low.

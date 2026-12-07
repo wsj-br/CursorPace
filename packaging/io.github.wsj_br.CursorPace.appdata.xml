@@ -17,7 +17,7 @@
       Cursor Models and Other Models.
     </p>
   </description>
-  <launchable type="desktop-id">cursor-pace.desktop</launchable>
+  <launchable type="desktop-id">CursorPace.desktop</launchable>
   <provides>
     <binary>CursorPace</binary>
   </provides>

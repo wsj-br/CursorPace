@@ -138,17 +138,9 @@ ln -s /opt/CursorPace/CursorPace "$BIN_DIR/CursorPace"
 prepare_deb_icon "$ICON_SOURCE" "$ICON_DIR/cursor-pace.png"
 cp "$APPDATA_SOURCE" "$META_DIR/io.github.wsj_br.CursorPace.appdata.xml"
 
-cat >"$APP_DIR/cursor-pace.desktop" <<'EOF'
-[Desktop Entry]
-Type=Application
-Name=CursorPace
-Comment=Track Cursor quota across a billing cycle
-Exec=/opt/CursorPace/CursorPace
-Icon=/usr/share/icons/hicolor/256x256/apps/cursor-pace.png
-StartupWMClass=CursorPace
-Categories=Utility;
-Terminal=false
-EOF
+sed -e 's|^Exec=CursorPace |Exec=/opt/CursorPace/CursorPace |' \
+  -e 's|^Icon=cursor-pace$|Icon=/usr/share/icons/hicolor/256x256/apps/cursor-pace.png|' \
+  "$REPO_ROOT/packaging/CursorPace.desktop" >"$APP_DIR/CursorPace.desktop"
 
 cat >"$DEBIAN_DIR/control" <<EOF
 Package: cursorpace

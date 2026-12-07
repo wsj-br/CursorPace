@@ -18,7 +18,7 @@ Download a build from this repository's Releases page.
 
 ## First run
 
-**Start in notification tray** is on by default, so the first launch may show only the tray icon. Open the window from that icon, or launch with `--show`.
+**Start in notification tray** is on by default, so the first launch may show only the tray icon. Open the window from that icon, or launch with `--show`. On Linux, the desktop menu launcher opens the window directly.
 
 1. Choose **Sign in**.
 2. Finish Google, GitHub, or two-factor sign-in in the embedded window. It closes when Cursor accepts the session. If you already see your account, choose **Continue**.
@@ -134,6 +134,8 @@ Quit from the tray menu. On Windows, uninstall **CursorPace** from **Installed a
 **A local sync server is unreachable on macOS.** See [macOS local sync workarounds](#macos-local-sync-workarounds).
 
 **The tray or taskbar icon is missing.** Open the notification overflow. On Linux, restart the app so it can write `~/.local/share/applications/CursorPace.desktop`. If the taskbar icon is still a generic gear, log out once, or on X11 press Alt+F2, type `r`, and press Enter.
+
+**AppManager's Open button does nothing (Linux).** Older releases could delete the launcher that AppManager registered. Update CursorPace through AppManager so it can register the current launcher.
 
 **Settings are not saving, or today's percent looks wrong.** Confirm you can write the data folder. If `settings.corrupt.json` exists, delete it and `settings.json` to reset. Then check the clock and choose **Refresh**.
 

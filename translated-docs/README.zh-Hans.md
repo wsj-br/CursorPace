@@ -31,7 +31,7 @@
 2. **Windows**：运行安装程序。如果 SmartScreen 警告应用未签名，请选择 **更多信息**，然后选择 **仍要运行**。如果 WebView2 Runtime 缺失，请打开安装程序提供的下载页面。
 3. **Linux**：将 AppImage 设置为可执行文件 (`chmod +x`)，然后运行它。首次启动时，捆绑包解压可能需要一些时间。在 Debian 或 Ubuntu 上，`sudo apt install ./CursorPace-*.deb` 会安装软件包并拉取 GTK/WebKit 依赖项。
 4. **macOS**：打开 DMG，将 `CursorPace.app` 拖到“应用程序”文件夹，然后打开它。如果 Gatekeeper 阻止未签名的应用，请右键单击 **打开** 一次，然后在 **系统设置 → 隐私与安全性** 中选择 **仍要打开**。
-5. 登录 Cursor。如果 **在通知托盘中运行** 已开启（默认设置），请先从托盘图标打开窗口，或使用 `--show` 启动。
+5. 登录 Cursor。在 Linux 上，桌面菜单启动器会直接打开窗口。如果您启动可执行文件后它在通知托盘中打开，请从托盘图标打开窗口或使用 `--show` 启动。
 
 有关首次运行设置、Cursor 帐户登录、用量图表、托盘行为和故障排除，请参阅 [QUICKSTART.md](QUICKSTART.zh-Hans.md)。
 

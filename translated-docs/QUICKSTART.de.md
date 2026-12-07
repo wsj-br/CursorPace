@@ -18,7 +18,7 @@ Laden Sie einen Build von der Releases-Seite dieses Repositorys herunter.
 
 ## Erster Start
 
-**Im Infobereich starten** ist standardmäßig aktiviert, sodass beim ersten Start möglicherweise nur das Taskleistensymbol angezeigt wird. Öffnen Sie das Fenster über dieses Symbol oder starten Sie es mit `--show`.
+**Im Infobereich starten** ist standardmäßig aktiviert, sodass beim ersten Start nur das Infobereichssymbol angezeigt wird. Öffnen Sie das Fenster über dieses Symbol oder starten Sie es mit `--show`. Unter Linux öffnet der Desktop-Menü-Starter das Fenster direkt.
 
 1. Wählen Sie **Anmelden**.
 2. Schließen Sie die Google-, GitHub- oder Zwei-Faktor-Anmeldung im eingebetteten Fenster ab. Es schließt sich, wenn Cursor die Sitzung akzeptiert. Wenn Sie Ihr Konto bereits sehen, wählen Sie **Weiter**.
@@ -133,6 +133,8 @@ Beenden Sie über das Infobereich-Menü. Unter Windows deinstallieren Sie **Curs
 **Ein lokaler Sync-Server ist unter macOS nicht erreichbar.** Siehe [Problemumgehungen für die lokale Synchronisierung unter macOS](#macos-local-sync-workarounds).
 
 **Das Tray- oder Taskleistensymbol fehlt.** Öffnen Sie den Benachrichtigungsüberlauf. Unter Linux starten Sie die App neu, damit sie `~/.local/share/applications/CursorPace.desktop` schreiben kann. Wenn das Taskleistensymbol immer noch ein generisches Zahnrad ist, melden Sie sich einmal ab, oder drücken Sie unter X11 Alt+F2, geben Sie `r` ein und drücken Sie die Eingabetaste.
+
+**Die Schaltfläche Öffnen von AppManager tut nichts (Linux).** Ältere Versionen konnten den Starter löschen, den AppManager registriert hatte. Aktualisieren Sie CursorPace über AppManager, damit dieser den aktuellen Starter registrieren kann.
 
 **Einstellungen werden nicht gespeichert, oder der heutige Prozentsatz sieht falsch aus.** Bestätigen Sie, dass Sie den Datenordner schreiben können. Wenn `settings.corrupt.json` existiert, löschen Sie es und `settings.json`, um zurückzusetzen. Überprüfen Sie dann die Uhrzeit und wählen Sie **Aktualisieren**.
 

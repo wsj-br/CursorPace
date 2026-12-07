@@ -18,7 +18,7 @@ CursorPace 的終端使用者指南。如需從原始碼建置，請參閱 [dev/
 
 ## 首次執行
 
-**在通知區域中開始** 預設為開啟，因此首次啟動可能只會顯示通知區域圖示。從該圖示開啟視窗，或使用 `--show` 啟動。
+**在通知區域中開始** 預設為開啟，因此首次啟動時可能只會顯示通知區域圖示。從該圖示開啟視窗，或使用 `--show` 啟動。在 Linux 上，桌面選單啟動器會直接開啟視窗。
 
 1. 選擇 **登入**。
 2. 在內嵌視窗中完成 Google、GitHub 或雙因素登入。當 Cursor 接受工作階段時，它會關閉。如果您已看到您的帳戶，請選擇 **繼續**。
@@ -133,6 +133,8 @@ macOS:   ~/Library/Application Support/CursorPace/
 **本機同步伺服器在 macOS 上無法連線。** 請參閱 [macOS 本機同步因應措施](#macos-local-sync-workarounds)。
 
 **系統匣或工作列圖示遺失。** 開啟通知溢位區。在 Linux 上，重新啟動應用程式，使其可以寫入 `~/.local/share/applications/CursorPace.desktop`。如果工作列圖示仍是通用齒輪圖示，請登出一次，或在 X11 上按下 Alt+F2，輸入 `r`，然後按下 Enter。
+
+**AppManager 的「開啟」按鈕沒有作用 (Linux)。** 舊版可能會刪除 AppManager 註冊的啟動器。透過 AppManager 更新 CursorPace，以便它能註冊目前的啟動器。
 
 **設定未儲存，或今日百分比看起來不正確。** 確認您可以寫入資料夾。如果 `settings.corrupt.json` 存在，請刪除它和 `settings.json` 以重設。然後檢查時鐘並選擇 **重新整理**。
 
