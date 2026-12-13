@@ -8,6 +8,8 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+- **Added**: ci - `scripts/cleanup-actions.sh` deletes failed GitHub Actions runs, keeps the newest successful `Release` runs, and deletes every successful Dependabot Updates run.
+
 ## [0.5.0] - 2026-12-13
 
 - **Changed**: chart - a live range shorter than one month extends the scale past the clock (`1D` 2 hours, `2D` 4 hours, `5D` 5 hours, `1W` 6 hours, `2W` 12 hours, clamped to renewal) so the lines stop before the right edge.

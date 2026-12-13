@@ -118,6 +118,8 @@ dotnet run --project .\CursorPace.csproj
 .\scripts\update-packages.ps1        # Update NuGet packages and lock files
 ./scripts/update-packages.sh --list
 ./scripts/update-packages.sh
+./scripts/cleanup-actions.sh           # Prune GitHub Actions runs (needs gh)
+./scripts/cleanup-actions.sh --dry-run
 ```
 
 Do not add trim, ReadyToRun, or PublishSingleFile. `scripts/build.ps1` / `scripts/build.sh` already set `PublishSingleFile=false`.

@@ -121,6 +121,8 @@ Keep the compatibility assemblies aligned with the Avalonia version in
 | Set app version                  | `.\scripts\version.ps1 0.2.4`                 | `./scripts/version.sh 0.2.4`                              |
 | List outdated NuGet packages     | `.\scripts\update-packages.ps1 -List`         | `./scripts/update-packages.sh --list`                     |
 | Update NuGet packages            | `.\scripts\update-packages.ps1`               | `./scripts/update-packages.sh`                            |
+| Prune GitHub Actions runs        |                                               | `./scripts/cleanup-actions.sh`                            |
+| Prune Actions (no delete)        |                                               | `./scripts/cleanup-actions.sh --dry-run`                  |
 
 
 Launch flags after `--`:
@@ -161,6 +163,7 @@ CursorPace/
 │   ├── build-appbundle.sh
 │   ├── build-deb.sh
 │   ├── clean.ps1 / clean.sh
+│   ├── cleanup-actions.sh
 │   ├── dev.ps1 / dev.sh
 │   ├── release.ps1 / release.sh
 │   ├── update-packages.ps1 / update-packages.sh
@@ -285,6 +288,8 @@ Settings **About** reads `<Version>` and `<Copyright>` from the assembly, and `B
 `.\scripts\release.ps1` / `./scripts/release.sh` recreates and pushes the annotated tag from HEAD. The tag starts `.github/workflows/dotnet-desktop.yml`, which validates the version, tests once, builds unsigned Windows x64, Linux x64, Linux ARM64, macOS ARM64, and macOS x64 packages, verifies all checksums, and creates the GitHub Release only after every build succeeds. The Linux ARM64 job runs on the `ubuntu-24.04-arm` hosted runner. A manual workflow dispatch builds the same artifacts without creating a release.
 
 The workflow pins hosted runner generations, the .NET SDK, and GitHub Actions major versions. NuGet restores use committed `packages.lock.json` files in locked mode on CI; Dependabot proposes action and NuGet updates. See [Update dependencies](#update-dependencies) for the local bump steps.
+
+`./scripts/cleanup-actions.sh` deletes failed, cancelled, timed-out, and startup-failure runs, keeps the three newest successful Release runs (`--keep` changes that), and deletes every successful Dependabot Updates run. `--dry-run` lists them without deleting. It needs `gh` authenticated for this repository. There is no PowerShell twin; GitHub CLI is the same on Windows if you run the bash script.
 
 ## Update dependencies
 
