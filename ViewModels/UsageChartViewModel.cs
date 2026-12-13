@@ -8,7 +8,7 @@ public sealed class UsageChartViewModel : ViewModelBase
     [
         UsageChartRange.OneDay,
         UsageChartRange.TwoDays,
-        UsageChartRange.SevenDays,
+        UsageChartRange.FiveDays,
         UsageChartRange.OneWeek,
         UsageChartRange.TwoWeeks,
         UsageChartRange.OneMonth

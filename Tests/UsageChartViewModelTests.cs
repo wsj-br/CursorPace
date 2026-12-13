@@ -12,9 +12,9 @@ public class UsageChartViewModelTests
         var raised = 0;
         chart.RangeChanged += (_, _) => raised++;
 
-        chart.SelectedRange = UsageChartRange.SevenDays;
+        chart.SelectedRange = UsageChartRange.FiveDays;
 
-        Assert.Equal(UsageChartRange.SevenDays, chart.SelectedRange);
+        Assert.Equal(UsageChartRange.FiveDays, chart.SelectedRange);
         Assert.Equal(1, raised);
     }
 

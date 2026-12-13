@@ -47,11 +47,12 @@ Anterior y Siguiente en el encabezado del mes permiten navegar por los ciclos al
 | Rango | Lo que muestra |
 | --- | --- |
 | **1D** / **2D** | Las últimas 24 o 48 horas |
-| **7D** / **1W** | Los últimos siete días |
+| **5D** | Los últimos cinco días |
+| **1W** | Los últimos siete días |
 | **2W** | Los últimos 14 días |
 | **1M** | El ciclo completo mostrado, una muestra por día local |
 
-En el ciclo en vivo, un rango corto termina en la hora actual. En un ciclo anterior, termina en la renovación de ese ciclo. El inicio permanece en el inicio del ciclo cuando la ventana de otra manera comenzaría antes.
+En el ciclo en vivo, un rango corto muestra el historial hasta la hora actual, luego mantiene tiempo adicional en la escala para que las líneas se detengan antes del borde derecho: 2 horas en **1D**, 4 horas en **2D**, 5 horas en **5D**, 6 horas en **1W** y 12 horas en **2W**. Ese tiempo adicional se detiene en la renovación. En un ciclo anterior, el rango termina en la renovación de ese ciclo. El inicio permanece en el Inicio del ciclo cuando la ventana de otro modo comenzaría antes.
 
 Arrastra por el gráfico para hacer zoom. El clic derecho regresa a **1M**. Elegir un botón de rango, incluido el ya seleccionado, sale del zoom y muestra ese rango. **Cada muestra hasta** (**2D**, **4D**, **7D** o **14D**, predeterminado **14D**) establece hasta dónde el gráfico traza cada muestra y etiqueta la hora local. Los rangos más largos mantienen la última muestra de cada día y etiquetan el día del mes. El eje vertical ajusta los valores en pantalla, hasta el 120%.
 

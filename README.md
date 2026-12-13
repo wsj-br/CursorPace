@@ -42,7 +42,7 @@ On macOS 15 or later, connecting to a sync server on your LAN may prompt for **L
 - Sign in to Cursor and refresh usage on demand, or automatically every 1, 2, 4, 6, or 12 hours
 - Billing cycle start and next renewal come from Cursor. Previous and Next open earlier stored cycles
 - Summary cards for the cycle dates, each model's forecast, and the latest reading versus the expected pace
-- Chart ranges **1D**, **2D**, **7D**, **1W**, **2W**, and **1M**, with drag-to-zoom and a pointer readout
+- Chart ranges **1D**, **2D**, **5D**, **1W**, **2W**, and **1M**, with drag-to-zoom and a pointer readout. Ranges shorter than **1M** leave a few hours after the current time so the lines stop before the right edge
 - Closes to the notification tray. Optional launch at login. A second launch opens the window that is already running
 - Light, dark, or system theme, and a language choice taken from the `locales/ui-languages.json` embedded in the application. English is the only choice when that manifest cannot be read. The window remembers its size, position, and maximized state
 - Export usage as CSV, and back up or restore settings and samples

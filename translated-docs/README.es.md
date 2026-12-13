@@ -40,9 +40,9 @@ En macOS 15 o posterior, al conectarse a un servidor de sincronización en su LA
 ## Características
 
 - Iniciar sesión en Cursor y actualizar el uso bajo demanda, o automáticamente cada 1, 2, 4, 6 o 12 horas
-- El inicio del ciclo de facturación y la próxima renovación se obtienen de Cursor. Anterior y Siguiente abren ciclos almacenados anteriormente
+- El inicio del ciclo de facturación y la próxima renovación provienen de Cursor. Anterior y Siguiente abren ciclos almacenados anteriormente
 - Tarjetas de resumen para las fechas del ciclo, el pronóstico de cada modelo y la lectura más reciente frente al ritmo esperado
-- Rangos del Gráfico **1D**, **2D**, **7D**, **1W**, **2W** y **1M**, con zoom por arrastre y una lectura del cursor
+- Rangos del Gráfico **1D**, **2D**, **5D**, **1W**, **2W** y **1M**, con arrastrar para hacer zoom y una lectura del puntero. Los rangos más cortos que **1M** dejan unas pocas horas después de la hora actual para que las líneas se detengan antes del borde derecho
 - Se cierra a la bandeja de notificaciones. Inicio opcional al iniciar sesión. Un segundo inicio abre la ventana que ya está en ejecución
 - Tema claro, oscuro o del sistema, y una elección de idioma tomada del `locales/ui-languages.json` incrustado en la aplicación. El inglés es la única opción cuando ese manifiesto no se puede leer. La ventana recuerda su tamaño, posición y estado maximizado
 - Exportar uso como CSV, y hacer una copia de seguridad o restaurar la configuración y las muestras

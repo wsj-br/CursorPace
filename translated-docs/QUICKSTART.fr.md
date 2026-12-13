@@ -47,11 +47,12 @@ Les boutons Précédent et Suivant sur l'en-tête du mois permettent de naviguer
 | Plage | Ce qu'elle montre |
 | --- | --- |
 | **1J** / **2J** | Les dernières 24 ou 48 heures |
-| **7J** / **1S** | Les sept derniers jours |
+| **5J** | Les cinq derniers jours |
+| **1S** | Les sept derniers jours |
 | **2S** | Les 14 derniers jours |
 | **1M** | L'intégralité du cycle affiché, un échantillon par jour local |
 
-Sur le cycle en cours, une courte période se termine à l'heure actuelle. Sur un cycle antérieur, elle se termine au renouvellement de ce cycle. Le début reste au début du cycle lorsque la fenêtre commencerait autrement plus tôt.
+Sur le cycle en cours, un intervalle court affiche l'historique jusqu'à l'heure actuelle, puis ajoute du temps supplémentaire sur l'échelle afin que les lignes s'arrêtent avant le bord droit : 2 heures sur **1J**, 4 heures sur **2J**, 5 heures sur **5J**, 6 heures sur **1S**, et 12 heures sur **2S**. Ce temps supplémentaire s'arrête au renouvellement. Pour un cycle antérieur, la plage se termine au renouvellement de ce cycle. Le début reste fixé au début du cycle lorsque la fenêtre commencerait autrement plus tôt.
 
 Faites glisser la souris sur le tracé pour zoomer. Un clic droit ramène à **1M**. Choisir un bouton de plage, y compris celui déjà sélectionné, quitte le zoom et affiche cette plage. **Chaque échantillon jusqu'à** (**2J**, **4J**, **7J** ou **14J**, par défaut **14J**) définit jusqu'où le graphique trace chaque échantillon et étiquette l'heure locale. Les plages plus longues conservent le dernier échantillon de chaque jour et étiquettent le jour du mois. L'axe vertical s'adapte aux valeurs à l'écran, jusqu'à 120 %.
 

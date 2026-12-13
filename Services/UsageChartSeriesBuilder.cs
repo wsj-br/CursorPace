@@ -36,6 +36,13 @@ public sealed class UsageChartSeriesBuilder
         var visibleEndX = zoom?.EndX ?? presetEndX;
         if (visibleEndX <= visibleStartX)
             visibleEndX = visibleStartX + 1m;
+        var seriesEndX = isCustom
+            ? visibleEndX
+            : ToAxisX(cycle, UsageChartMath.SeriesHorizon(cycle, range, now ?? cycle.NextRenewal, isLiveCycle && now.HasValue));
+        if (seriesEndX < visibleStartX)
+            seriesEndX = visibleStartX;
+        if (seriesEndX > visibleEndX)
+            seriesEndX = visibleEndX;
         var visibleStart = isCustom
             ? cycle.CycleStart.AddTicks(UsageChartMath.SecondsToTicks(visibleStartX))
             : presetStart;
@@ -47,19 +54,19 @@ public sealed class UsageChartSeriesBuilder
             ? UsageChartMath.UsesRawSamples(visibleEndX - visibleStartX, rawSampleMaxSeconds)
             : UsageChartMath.UsesRawSamples(range, rawSampleMaxSeconds);
 
-        var expectedUsage = UsageChartMath.ClipToViewport(BuildExpected(cycle), visibleStartX, visibleEndX);
+        var expectedUsage = UsageChartMath.ClipToViewport(BuildExpected(cycle), visibleStartX, seriesEndX);
         var cursorSource = BuildUsage(cycle, QuotaKind.CursorModels, samples, rawSamples);
         var otherSource = BuildUsage(cycle, QuotaKind.OtherModels, samples, rawSamples);
-        var cursorUsage = UsageChartMath.ClipToViewport(cursorSource, visibleStartX, visibleEndX);
-        var otherUsage = UsageChartMath.ClipToViewport(otherSource, visibleStartX, visibleEndX);
+        var cursorUsage = UsageChartMath.ClipToViewport(cursorSource, visibleStartX, seriesEndX);
+        var otherUsage = UsageChartMath.ClipToViewport(otherSource, visibleStartX, seriesEndX);
         var cursorEstimated = UsageChartMath.ClipToViewport(
             BuildEstimated(cycle, calculator, QuotaKind.CursorModels, samples),
             visibleStartX,
-            visibleEndX);
+            seriesEndX);
         var otherEstimated = UsageChartMath.ClipToViewport(
             BuildEstimated(cycle, calculator, QuotaKind.OtherModels, samples),
             visibleStartX,
-            visibleEndX);
+            seriesEndX);
         var (yMin, yMax) = UsageChartMath.YBounds(
             expectedUsage.Select(point => point.Y)
                 .Concat(cursorUsage.Select(point => point.Y))

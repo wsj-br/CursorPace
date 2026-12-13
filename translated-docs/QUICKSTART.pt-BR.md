@@ -47,11 +47,12 @@ Anterior e Próximo no cabeçalho do mês navegam pelos ciclos armazenados. Sob 
 | Intervalo | O que mostra |
 | --- | --- |
 | **1D** / **2D** | As últimas 24 ou 48 horas |
-| **7D** / **1W** | Os últimos sete dias |
+| **5D** | Últimos cinco dias |
+| **1W** | Últimos sete dias |
 | **2W** | Os últimos 14 dias |
 | **1M** | O ciclo inteiro exibido, uma amostra por dia local |
 
-No ciclo ativo, um curto período termina no horário atual. Em um ciclo anterior, ele termina na renovação desse ciclo. O início permanece no Início do ciclo quando a janela, de outra forma, começaria mais cedo.
+Durante o ciclo ativo, um intervalo curto exibe o histórico até o horário atual e então mantém tempo extra na escala para que as linhas terminem antes da borda direita: 2 horas em **1D**, 4 horas em **2D**, 5 horas em **5D**, 6 horas em **1W** e 12 horas em **2W**. Esse tempo extra termina na renovação. Em um ciclo anterior, o intervalo termina na renovação daquele ciclo. O início permanece no início do ciclo quando a janela, caso contrário, começaria mais cedo.
 
 Arraste sobre o Gráfico para ampliar. O clique com o botão direito retorna para **1M**. A escolha de um botão de intervalo, incluindo o já selecionado, sai do zoom e mostra esse intervalo. **Cada amostra até** (**2D**, **4D**, **7D** ou **14D**, padrão **14D**) define até onde o Gráfico plota cada amostra e rotula a hora local. Intervalos mais longos mantêm a última amostra de cada dia e rotulam o dia do mês. O eixo vertical se ajusta aos valores na tela, até 120%.
 

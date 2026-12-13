@@ -39,10 +39,10 @@ Unter macOS 15 oder neuer kann beim Verbinden mit einem Sync-Server in Ihrem LAN
 
 ## Funktionen
 
-- Bei Cursor anmelden und die Nutzung bei Bedarf oder automatisch alle 1, 2, 4, 6 oder 12 Stunden aktualisieren
-- Zyklusbeginn und nächste Verlängerung stammen von Cursor. Vorherige und Nächste öffnen früher gespeicherte Zyklen
-- Übersichts-Karten für die Zyklusdaten, die Prognose jedes Modells und den neuesten Wert im Vergleich zum erwarteten Tempo
-- Diagrammbereiche **1T**, **2T**, **7T**, **1W**, **2W** und **1M**, mit Drag-to-Zoom und einer Zeigeranzeige
+- Bei Cursor anmelden und Nutzung bei Bedarf aktualisieren, oder automatisch alle 1, 2, 4, 6 oder 12 Stunden
+- Abrechnungszyklusbeginn und nächste Verlängerung stammen von Cursor. Vorherige und Nächste öffnen zuvor gespeicherte Zyklen
+- Übersichtskarten für die Zyklusdaten, die Prognose jedes Modells und den neuesten Messwert im Vergleich zum erwarteten Tempo
+- Diagrammbereiche **1T**, **2D**, **5T**, **1W**, **2W** und **1M**, mit Drag-to-Zoom und einer Cursor-Anzeige. Bereiche, die kürzer als **1M** sind, lassen ein paar Stunden nach der aktuellen Zeit, damit die Linien vor dem rechten Rand enden
 - Schließt in den Infobereich. Optionaler Start beim Anmelden. Ein zweiter Start öffnet das bereits laufende Fenster
 - Helles, dunkles oder System-Design und eine Sprachauswahl, die aus dem in der Anwendung eingebetteten `locales/ui-languages.json` entnommen wird. Englisch ist die einzige Wahl, wenn dieses Manifest nicht gelesen werden kann. Das Fenster merkt sich seine Größe, Position und seinen maximierten Zustand
 - Nutzung als CSV exportieren und Einstellungen und Beispiele sichern oder wiederherstellen

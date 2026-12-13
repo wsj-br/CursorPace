@@ -40,9 +40,9 @@ Sous macOS 15 ou version ultérieure, la connexion à un serveur de synchronisat
 ## Fonctionnalités
 
 - Se connecter à Cursor et actualiser l'utilisation à la demande, ou automatiquement toutes les 1, 2, 4, 6 ou 12 heures
-- Le début du cycle de facturation et le prochain renouvellement proviennent de Cursor. Précédent et Suivant ouvrent les cycles stockés précédemment
-- Cartes récapitulatives pour les dates du cycle, la prévision de chaque modèle et la dernière lecture par rapport au rythme prévu
-- Plages de graphique **1J**, **2J**, **7J**, **1S**, **2S** et **1M**, avec zoom par glisser-déposer et lecture au pointeur
+- Le début du cycle de facturation et le prochain renouvellement proviennent de Cursor. Précédent et Suivant ouvrent les cycles précédemment enregistrés
+- Cartes récapitulatives pour les dates de cycle, les prévisions de chaque modèle et la dernière lecture par rapport au rythme attendu
+- Plages de graphique **1J**, **2J**, **5J**, **1S**, **2S** et **1M**, avec zoom par glisser-déposer et une lecture du pointeur. Les plages plus courtes que **1M** laissent quelques heures après l'heure actuelle afin que les lignes s'arrêtent avant le bord droit
 - Se réduit dans la barre de notification. Lancement facultatif à la connexion. Un second lancement ouvre la fenêtre déjà en cours d'exécution.
 - Thème clair, sombre ou système, et un choix de langue tiré du `locales/ui-languages.json` intégré à l'application. L'anglais est le seul choix lorsque ce manifeste ne peut pas être lu. La fenêtre mémorise sa taille, sa position et son état maximisé.
 - Exporter l'utilisation au format CSV, et sauvegarder ou restaurer les paramètres et les échantillons.

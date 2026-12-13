@@ -39,10 +39,10 @@ No macOS 15 ou posterior, conectar-se a um Servidor de Sincronização na sua LA
 
 ## Recursos
 
-- Faça login no Cursor e atualize o uso sob demanda, ou automaticamente a cada 1, 2, 4, 6 ou 12 horas
-- O início do ciclo de faturamento e a próxima renovação vêm do Cursor. Anterior e Próximo abrem ciclos armazenados anteriores
+- Entrar no Cursor e atualizar o uso sob demanda, ou automaticamente a cada 1, 2, 4, 6 ou 12 horas
+- O Início do ciclo de faturamento e a Próxima renovação vêm do Cursor. Anterior e Próximo abrem ciclos armazenados anteriormente
 - Cartões de resumo para as datas do ciclo, a previsão de cada modelo e a leitura mais recente versus o ritmo esperado
-- Intervalos do gráfico **1D**, **2D**, **7D**, **1W**, **2W** e **1M**, com arrastar para zoom e leitura do ponteiro
+- Intervalos do Gráfico **1D**, **2D**, **5D**, **1W**, **2W** e **1M**, com arrastar para zoom e uma leitura do ponteiro. Intervalos mais curtos que **1M** deixam algumas horas após a hora atual para que as linhas parem antes da borda direita
 - Fecha para a bandeja de notificação. Início opcional ao fazer login. Um segundo lançamento abre a janela que já está em execução
 - Tema claro, escuro ou do sistema, e uma escolha de idioma tirada do `locales/ui-languages.json` incorporado no aplicativo. O inglês é a única opção quando esse manifesto não pode ser lido. A janela lembra seu tamanho, posição e estado maximizado
 - Exportar uso como CSV, e fazer backup ou restaurar configurações e amostras

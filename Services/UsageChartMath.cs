@@ -14,7 +14,7 @@ public static class UsageChartMath
         range switch
         {
             UsageChartRange.OneMonth => false,
-            UsageChartRange.OneDay or UsageChartRange.TwoDays or UsageChartRange.SevenDays
+            UsageChartRange.OneDay or UsageChartRange.TwoDays or UsageChartRange.FiveDays
                 or UsageChartRange.OneWeek or UsageChartRange.TwoWeeks =>
                 (decimal)Duration(range).TotalSeconds <= maxSeconds,
             _ => throw new ArgumentOutOfRangeException(nameof(range), range, null)
@@ -62,12 +62,41 @@ public static class UsageChartMath
         {
             UsageChartRange.OneDay => "1D",
             UsageChartRange.TwoDays => "2D",
-            UsageChartRange.SevenDays => "7D",
+            UsageChartRange.FiveDays => "5D",
             UsageChartRange.OneWeek => "1W",
             UsageChartRange.TwoWeeks => "2W",
             UsageChartRange.OneMonth => "1M",
             _ => throw new ArgumentOutOfRangeException(nameof(range), range, null)
         };
+
+    /// <summary>
+    /// Extra time after the clock on a live range, from <see cref="UsageChartScale.TrailingLeads"/>.
+    /// </summary>
+    public static TimeSpan TrailingLead(UsageChartRange range)
+    {
+        foreach (var lead in UsageChartScale.TrailingLeads)
+        {
+            if (lead.Range == range)
+                return lead.Lead;
+        }
+
+        throw new ArgumentOutOfRangeException(nameof(range), range, null);
+    }
+
+    /// <summary>
+    /// Instant where measured and estimated series stop. On a live short range this is the clock; the scale may continue past it.
+    /// </summary>
+    public static DateTime SeriesHorizon(
+        QuotaCycle cycle,
+        UsageChartRange range,
+        DateTime now,
+        bool isLiveCycle)
+    {
+        if (range == UsageChartRange.OneMonth || !isLiveCycle)
+            return cycle.NextRenewal;
+
+        return Clamp(now, cycle.CycleStart, cycle.NextRenewal);
+    }
 
     public static (DateTime Start, DateTime End) VisibleBounds(
         QuotaCycle cycle,
@@ -78,11 +107,11 @@ public static class UsageChartMath
         if (range == UsageChartRange.OneMonth)
             return (cycle.CycleStart, cycle.NextRenewal);
 
-        var duration = Duration(range);
-        var end = isLiveCycle
-            ? Clamp(now, cycle.CycleStart, cycle.NextRenewal)
-            : cycle.NextRenewal;
-        var start = end - duration;
+        var horizon = SeriesHorizon(cycle, range, now, isLiveCycle);
+        var end = horizon + TrailingLead(range);
+        if (end > cycle.NextRenewal)
+            end = cycle.NextRenewal;
+        var start = horizon - Duration(range);
         if (start < cycle.CycleStart)
             start = cycle.CycleStart;
         if (start > end)
@@ -715,7 +744,8 @@ public static class UsageChartMath
         {
             UsageChartRange.OneDay => TimeSpan.FromDays(1),
             UsageChartRange.TwoDays => TimeSpan.FromDays(2),
-            UsageChartRange.SevenDays or UsageChartRange.OneWeek => TimeSpan.FromDays(7),
+            UsageChartRange.FiveDays => TimeSpan.FromDays(5),
+            UsageChartRange.OneWeek => TimeSpan.FromDays(7),
             UsageChartRange.TwoWeeks => TimeSpan.FromDays(14),
             UsageChartRange.OneMonth => throw new ArgumentOutOfRangeException(nameof(range), range, null),
             _ => throw new ArgumentOutOfRangeException(nameof(range), range, null)

@@ -1380,17 +1380,17 @@ public class MainViewModelTests
             new FakeStartup(),
             clock);
 
-        vm.Chart.SelectedRange = UsageChartRange.SevenDays;
+        vm.Chart.SelectedRange = UsageChartRange.FiveDays;
         Assert.Equal(start, vm.Chart.Document!.VisibleStart);
-        Assert.Equal(clock.Now, vm.Chart.Document.VisibleEnd);
+        Assert.Equal(clock.Now + UsageChartMath.TrailingLead(UsageChartRange.FiveDays), vm.Chart.Document.VisibleEnd);
 
         vm.Chart.SelectedRange = UsageChartRange.OneWeek;
         Assert.Equal(start, vm.Chart.Document.VisibleStart);
-        Assert.Equal(clock.Now, vm.Chart.Document.VisibleEnd);
+        Assert.Equal(clock.Now + UsageChartMath.TrailingLead(UsageChartRange.OneWeek), vm.Chart.Document.VisibleEnd);
 
         vm.Chart.SelectedRange = UsageChartRange.TwoDays;
         Assert.Equal(clock.Now.AddDays(-2), vm.Chart.Document.VisibleStart);
-        Assert.Equal(clock.Now, vm.Chart.Document.VisibleEnd);
+        Assert.Equal(clock.Now + UsageChartMath.TrailingLead(UsageChartRange.TwoDays), vm.Chart.Document.VisibleEnd);
 
         vm.Chart.SelectedRange = UsageChartRange.OneMonth;
         Assert.Equal(start, vm.Chart.Document.VisibleStart);
@@ -1433,7 +1433,7 @@ public class MainViewModelTests
             clock);
         var zoomStart = start.AddDays(3);
         var zoomEnd = start.AddDays(5);
-        vm.Chart.SelectedRange = UsageChartRange.SevenDays;
+        vm.Chart.SelectedRange = UsageChartRange.FiveDays;
         vm.Chart.CustomViewport = new UsageChartViewport(
             UsageChartSeriesBuilder.ToAxisX(cycle, zoomStart),
             UsageChartSeriesBuilder.ToAxisX(cycle, zoomEnd));
@@ -1493,7 +1493,7 @@ public class MainViewModelTests
         Assert.Null(vm.Chart.CustomViewport);
         Assert.False(vm.Chart.Document!.IsCustomViewport);
         Assert.Equal(clock.Now.AddDays(-2), vm.Chart.Document.VisibleStart);
-        Assert.Equal(clock.Now, vm.Chart.Document.VisibleEnd);
+        Assert.Equal(clock.Now + UsageChartMath.TrailingLead(UsageChartRange.TwoDays), vm.Chart.Document.VisibleEnd);
 
         vm.Chart.CustomViewport = new UsageChartViewport(
             UsageChartSeriesBuilder.ToAxisX(cycle, start.AddDays(4)),
@@ -1503,7 +1503,7 @@ public class MainViewModelTests
         Assert.Null(vm.Chart.CustomViewport);
         Assert.Equal(UsageChartRange.TwoDays, vm.Chart.SelectedRange);
         Assert.Equal(clock.Now.AddDays(-2), vm.Chart.Document!.VisibleStart);
-        Assert.Equal(clock.Now, vm.Chart.Document.VisibleEnd);
+        Assert.Equal(clock.Now + UsageChartMath.TrailingLead(UsageChartRange.TwoDays), vm.Chart.Document.VisibleEnd);
 
         vm.Chart.CustomViewport = new UsageChartViewport(
             UsageChartSeriesBuilder.ToAxisX(cycle, start.AddDays(1)),
@@ -1554,11 +1554,11 @@ public class MainViewModelTests
         Assert.Equal(14, store.Settings.RawSampleMaxDays);
         Assert.True(vm.Chart.Document!.UsesIntradayAxis);
 
-        vm.Chart.SelectedRange = UsageChartRange.SevenDays;
+        vm.Chart.SelectedRange = UsageChartRange.FiveDays;
         vm.RawSampleMaxDays = 7;
 
         Assert.Equal(7, store.Settings.RawSampleMaxDays);
-        Assert.Equal(UsageChartRange.SevenDays, vm.Chart.Document!.Range);
+        Assert.Equal(UsageChartRange.FiveDays, vm.Chart.Document!.Range);
         Assert.False(vm.Chart.Document.IsCustomViewport);
         Assert.True(vm.Chart.Document.UsesIntradayAxis);
     }

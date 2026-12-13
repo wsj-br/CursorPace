@@ -8,6 +8,11 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-13
+
+- **Changed**: chart - a live range shorter than one month extends the scale past the clock (`1D` 2 hours, `2D` 4 hours, `5D` 5 hours, `1W` 6 hours, `2W` 12 hours, clamped to renewal) so the lines stop before the right edge.
+- **Changed**: chart - the **7D** range is **5D** (five days). **1W** remains seven days.
+
 ## [0.4.1] - 2026-12-07
 
 - **Fixed**: install - Linux packages and CursorPace use the same `CursorPace.desktop` launcher ID. CursorPace preserves launchers installed by AppImage managers, and the new desktop launcher opens the window even when tray startup is enabled.

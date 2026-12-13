@@ -48,11 +48,12 @@ Previous and Next on the month heading move through stored cycles. Under that he
 | Range | What it shows |
 | --- | --- |
 | **1D** / **2D** | The last 24 or 48 hours |
-| **7D** / **1W** | The last seven days |
+| **5D** | The last five days |
+| **1W** | The last seven days |
 | **2W** | The last 14 days |
 | **1M** | The whole displayed cycle, one sample per local day |
 
-On the live cycle a short range ends at the current time. On an earlier cycle it ends at that cycle's renewal. The start stays at the cycle start when the window would otherwise begin earlier.
+On the live cycle a short range shows history through the current time, then keeps extra time on the scale so the lines stop before the right edge: 2 hours on **1D**, 4 hours on **2D**, 5 hours on **5D**, 6 hours on **1W**, and 12 hours on **2W**. That extra time stops at the renewal. On an earlier cycle the range ends at that cycle's renewal. The start stays at the cycle start when the window would otherwise begin earlier.
 
 Drag across the plot to zoom. Right-click returns to **1M**. Choosing a range button, including the one already selected, leaves the zoom and shows that range. **Every sample up to** (**2D**, **4D**, **7D**, or **14D**, default **14D**) sets how far the chart plots every sample and labels the local time. Longer ranges keep the last sample of each day and label the day of the month. The vertical axis fits the values on screen, up to 120%.
 

@@ -47,11 +47,12 @@ Drei Karten befinden sich über dem Diagramm:
 | Bereich | Was es zeigt |
 | --- | --- |
 | **1T** / **2D** | Die letzten 24 oder 48 Stunden |
-| **7D** / **1W** | Die letzten sieben Tage |
+| **5T** | Die letzten fünf Tage |
+| **1W** | Die letzten sieben Tage |
 | **2W** | Die letzten 14 Tage |
 | **1M** | Der gesamte angezeigte Zyklus, eine Stichprobe pro lokalem Tag |
 
-Bei einem aktuellen Zyklus endet ein kurzer Bereich zur aktuellen Uhrzeit. Bei einem früheren Zyklus endet er mit der Verlängerung dieses Zyklus. Der Start bleibt beim Zyklusbeginn, wenn das Fenster andernfalls früher beginnen würde.
+Im Live-Zyklus zeigt ein kurzer Bereich die Historie bis zur aktuellen Uhrzeit und lässt zusätzliche Zeit auf der Skala zu, sodass die Linien vor dem rechten Rand enden: 2 Stunden bei **1T**, 4 Stunden bei **2D**, 5 Stunden bei **5T**, 6 Stunden bei **1W** und 12 Stunden bei **2W**. Diese zusätzliche Zeit endet bei der Erneuerung. Bei einem früheren Zyklus endet der Bereich mit dessen Erneuerung. Der Beginn bleibt beim Zyklusbeginn, wenn das Fenster sonst früher beginnen würde.
 
 Ziehen Sie über das Diagramm, um zu zoomen. Rechtsklick kehrt zu **1M** zurück. Die Auswahl einer Bereichsschaltfläche, einschließlich der bereits ausgewählten, beendet den Zoom und zeigt diesen Bereich an. **Jede Stichprobe bis zu** (**2D**, **4D**, **7D** oder **14D**, Standard **14D**) legt fest, wie weit das Diagramm jede Stichprobe darstellt und die lokale Zeit beschriftet. Längere Bereiche behalten die letzte Stichprobe jedes Tages und beschriften den Tag des Monats. Die vertikale Achse passt die Werte auf dem Bildschirm an, bis zu 120 %.
 

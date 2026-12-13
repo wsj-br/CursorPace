@@ -1389,7 +1389,7 @@
     "locations": [
       {
         "file": "Services/UsageChartSeriesBuilder.cs",
-        "line": 133
+        "line": 140
       }
     ]
   },
@@ -1420,7 +1420,7 @@
     "locations": [
       {
         "file": "Services/UsageChartSeriesBuilder.cs",
-        "line": 134
+        "line": 141
       }
     ]
   },
@@ -1451,7 +1451,7 @@
     "locations": [
       {
         "file": "Services/UsageChartSeriesBuilder.cs",
-        "line": 135
+        "line": 142
       }
     ]
   },
@@ -2630,10 +2630,6 @@
       {
         "file": "ViewModels/SampleDetailOption.cs",
         "line": 17
-      },
-      {
-        "file": "Views/UsageChartControl.axaml",
-        "line": 91
       }
     ]
   },
@@ -5928,27 +5924,58 @@
       }
     ]
   },
-  "cb8f14fd": {
-    "source": "7 days",
+  "5f3e1609": {
+    "source": "5D",
     "translated": {
-      "pt-BR": "7 dias",
-      "de": "7 Tage",
-      "es": "7 días",
-      "fr": "7 jours",
-      "hi": "7 दिन",
-      "ko": "7일",
-      "zh-Hans": "7天",
-      "ja": "7日",
-      "zh-Hant": "7 天"
+      "fr": "5J",
+      "de": "5T",
+      "pt-BR": "5D",
+      "es": "5D",
+      "ko": "5일",
+      "zh-Hans": "5天",
+      "hi": "5 दिन",
+      "ja": "5日",
+      "zh-Hant": "5天"
     },
     "models": {
-      "pt-BR": "gemini-2.5-flash",
-      "de": "gemini-2.5-flash",
-      "es": "gemini-2.5-flash",
       "fr": "gemini-2.5-flash",
-      "hi": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
       "ko": "gemini-2.5-flash",
       "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
+      "ja": "gemini-2.5-flash",
+      "zh-Hant": "gemini-2.5-flash"
+    },
+    "locations": [
+      {
+        "file": "Views/UsageChartControl.axaml",
+        "line": 91
+      }
+    ]
+  },
+  "3c4e5c55": {
+    "source": "5 days",
+    "translated": {
+      "fr": "5 jours",
+      "de": "5 Tage",
+      "pt-BR": "5 dias",
+      "es": "5 días",
+      "ko": "5일",
+      "zh-Hans": "5天",
+      "hi": "5 दिन",
+      "ja": "5日間",
+      "zh-Hant": "5天"
+    },
+    "models": {
+      "fr": "gemini-2.5-flash",
+      "de": "gemini-2.5-flash",
+      "pt-BR": "gemini-2.5-flash",
+      "es": "gemini-2.5-flash",
+      "ko": "gemini-2.5-flash",
+      "zh-Hans": "gemini-2.5-flash",
+      "hi": "gemini-2.5-flash",
       "ja": "gemini-2.5-flash",
       "zh-Hant": "gemini-2.5-flash"
     },

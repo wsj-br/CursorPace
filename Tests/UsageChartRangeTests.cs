@@ -18,19 +18,20 @@ public class UsageChartRangeTests
 
         var oneDay = Bounds(cycle, UsageChartRange.OneDay, now, true);
         var twoDays = Bounds(cycle, UsageChartRange.TwoDays, now, true);
-        var sevenDays = Bounds(cycle, UsageChartRange.SevenDays, now, true);
+        var fiveDays = Bounds(cycle, UsageChartRange.FiveDays, now, true);
         var oneWeek = Bounds(cycle, UsageChartRange.OneWeek, now, true);
         var twoWeeks = Bounds(cycle, UsageChartRange.TwoWeeks, now, true);
         var month = Bounds(cycle, UsageChartRange.OneMonth, now, true);
 
         Assert.Equal(now.AddDays(-1), oneDay.Start);
-        Assert.Equal(now, oneDay.End);
-        Assert.Equal(TimeSpan.FromDays(2), twoDays.End - twoDays.Start);
-        Assert.Equal(start, sevenDays.Start);
-        Assert.Equal(now, sevenDays.End);
-        Assert.Equal(sevenDays, oneWeek);
+        Assert.Equal(WithLead(now, UsageChartRange.OneDay), oneDay.End);
+        Assert.Equal(TimeSpan.FromDays(2) + UsageChartMath.TrailingLead(UsageChartRange.TwoDays), twoDays.End - twoDays.Start);
+        Assert.Equal(start, fiveDays.Start);
+        Assert.Equal(WithLead(now, UsageChartRange.FiveDays), fiveDays.End);
+        Assert.Equal(start, oneWeek.Start);
+        Assert.Equal(WithLead(now, UsageChartRange.OneWeek), oneWeek.End);
         Assert.Equal(start, twoWeeks.Start);
-        Assert.Equal(now, twoWeeks.End);
+        Assert.Equal(WithLead(now, UsageChartRange.TwoWeeks), twoWeeks.End);
         Assert.Equal(cycle.CycleStart, month.Start);
         Assert.Equal(cycle.NextRenewal, month.End);
     }
@@ -39,10 +40,52 @@ public class UsageChartRangeTests
     public void ArchivedRange_EndsAtRenewal()
     {
         var cycle = _calculator.GenerateCycleFromBounds(new DateTime(2026, 7, 1), new DateTime(2026, 8, 1));
-        var bounds = Bounds(cycle, UsageChartRange.SevenDays, new DateTime(2026, 7, 4), false);
+        var bounds = Bounds(cycle, UsageChartRange.FiveDays, new DateTime(2026, 7, 4), false);
 
         Assert.Equal(cycle.NextRenewal, bounds.End);
-        Assert.Equal(cycle.NextRenewal.AddDays(-7), bounds.Start);
+        Assert.Equal(cycle.NextRenewal.AddDays(-5), bounds.Start);
+    }
+
+    [Fact]
+    public void LiveShortRange_LeavesTrailingTimeAfterTheSeries()
+    {
+        var cycle = _calculator.GenerateCycleFromBounds(new DateTime(2026, 8, 1), new DateTime(2026, 9, 1));
+        var now = new DateTime(2026, 8, 10, 15, 0, 0);
+        var samples = new List<UsageSample> { SampleAt(now.AddHours(-3), 10m, 4m) };
+
+        var oneDay = _builder.Build(cycle, _calculator, samples, UsageChartRange.OneDay, now, true);
+        var twoDays = _builder.Build(cycle, _calculator, samples, UsageChartRange.TwoDays, now, true);
+        var fiveDays = _builder.Build(cycle, _calculator, samples, UsageChartRange.FiveDays, now, true);
+        var oneWeek = _builder.Build(cycle, _calculator, samples, UsageChartRange.OneWeek, now, true);
+        var twoWeeks = _builder.Build(cycle, _calculator, samples, UsageChartRange.TwoWeeks, now, true);
+        var horizon = UsageChartSeriesBuilder.ToAxisX(cycle, now);
+
+        Assert.Equal(WithLead(now, UsageChartRange.OneDay), oneDay.VisibleEnd);
+        Assert.Equal(WithLead(now, UsageChartRange.TwoDays), twoDays.VisibleEnd);
+        Assert.Equal(now.AddDays(-5), fiveDays.VisibleStart);
+        Assert.Equal(WithLead(now, UsageChartRange.FiveDays), fiveDays.VisibleEnd);
+        Assert.Equal(WithLead(now, UsageChartRange.OneWeek), oneWeek.VisibleEnd);
+        Assert.Equal(WithLead(now, UsageChartRange.TwoWeeks), twoWeeks.VisibleEnd);
+        Assert.Equal(horizon, oneDay.ExpectedUsage[^1].X);
+        Assert.Equal(horizon, oneDay.CursorEstimated[^1].X);
+        Assert.Equal(horizon, oneDay.OtherEstimated[^1].X);
+        Assert.Equal(oneDay.VisibleEndX, oneDay.Slots[^1].EndX);
+        Assert.True(oneDay.CursorUsage[^1].X < oneDay.VisibleEndX);
+    }
+
+    [Fact]
+    public void LiveShortRange_TrailingLeadStopsAtRenewal()
+    {
+        var renewal = new DateTime(2026, 9, 1, 12, 0, 0);
+        var cycle = _calculator.GenerateCycleFromBounds(renewal.AddDays(-20), renewal);
+        var now = renewal.AddHours(-1);
+        var bounds = Bounds(cycle, UsageChartRange.OneDay, now, true);
+        var document = _builder.Build(cycle, _calculator, samples: null, UsageChartRange.OneDay, now, true);
+
+        Assert.Equal(now.AddDays(-1), bounds.Start);
+        Assert.Equal(renewal, bounds.End);
+        Assert.Equal(renewal, document.VisibleEnd);
+        Assert.Equal(UsageChartSeriesBuilder.ToAxisX(cycle, now), document.ExpectedUsage[^1].X);
     }
 
     [Fact]
@@ -78,7 +121,7 @@ public class UsageChartRangeTests
     }
 
     [Fact]
-    public void SevenDays_CollapsesToLastSamplePerDay()
+    public void FiveDays_CollapsesToLastSamplePerDay()
     {
         var cycle = MidnightCycle();
         var now = cycle.CycleStart.AddDays(10);
@@ -96,7 +139,7 @@ public class UsageChartRangeTests
             cycle,
             _calculator,
             samples,
-            UsageChartRange.SevenDays,
+            UsageChartRange.FiveDays,
             now,
             true,
             rawSampleMaxDays: 4);
@@ -469,7 +512,7 @@ public class UsageChartRangeTests
     }
 
     [Fact]
-    public void SampleDetail_SevenDays_PlotsEverySampleOnTheSevenDayPreset()
+    public void SampleDetail_OneWeek_PlotsEverySampleWhenTheCutoffIsSevenDays()
     {
         var cycle = MidnightCycle();
         var now = cycle.CycleStart.AddDays(10);
@@ -487,7 +530,7 @@ public class UsageChartRangeTests
             cycle,
             _calculator,
             samples,
-            UsageChartRange.SevenDays,
+            UsageChartRange.OneWeek,
             now,
             true,
             rawSampleMaxDays: 7);
@@ -529,7 +572,7 @@ public class UsageChartRangeTests
     }
 
     [Fact]
-    public void SevenDays_StaysDailyWhenTheVisibleWindowIsUnderTwoDays()
+    public void FiveDays_StaysDailyWhenTheVisibleWindowIsUnderTwoDays()
     {
         var cycle = MidnightCycle();
         var now = cycle.CycleStart.AddHours(20);
@@ -544,7 +587,7 @@ public class UsageChartRangeTests
             cycle,
             _calculator,
             samples,
-            UsageChartRange.SevenDays,
+            UsageChartRange.FiveDays,
             now,
             true,
             rawSampleMaxDays: 4);
@@ -552,7 +595,7 @@ public class UsageChartRangeTests
             cycle,
             _calculator,
             samples,
-            UsageChartRange.SevenDays,
+            UsageChartRange.FiveDays,
             now,
             true,
             new UsageChartViewport(0m, UsageChartSeriesBuilder.ToAxisX(cycle, now)),
@@ -694,6 +737,18 @@ public class UsageChartRangeTests
         Assert.Equal(0m, document.YMin % 10m);
         Assert.Equal(0m, document.YMax % 10m);
     }
+
+    [Fact]
+    public void TrailingLeads_ListsEveryRangeOnce()
+    {
+        var ranges = Enum.GetValues<UsageChartRange>();
+        Assert.Equal(ranges, UsageChartScale.TrailingLeads.Select(lead => lead.Range));
+        Assert.All(UsageChartScale.TrailingLeads, lead =>
+            Assert.Equal(lead.Lead, UsageChartMath.TrailingLead(lead.Range)));
+    }
+
+    private static DateTime WithLead(DateTime instant, UsageChartRange range) =>
+        instant + UsageChartMath.TrailingLead(range);
 
     private (DateTime Start, DateTime End) Bounds(
         QuotaCycle cycle,

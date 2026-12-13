@@ -88,14 +88,14 @@
                         Tag="{x:Static models:UsageChartRange.TwoDays}"
                         Click="OnRangeClick"
                         AutomationProperties.Name="{loc:Tr '2 days'}"/>
-                <Button Content="{loc:Tr '7D'}"
+                <Button Content="{loc:Tr '5D'}"
                         Padding="10,4"
                         MinWidth="40"
                         BorderThickness="0"
                         CornerRadius="6"
-                        Tag="{x:Static models:UsageChartRange.SevenDays}"
+                        Tag="{x:Static models:UsageChartRange.FiveDays}"
                         Click="OnRangeClick"
-                        AutomationProperties.Name="{loc:Tr '7 days'}"/>
+                        AutomationProperties.Name="{loc:Tr '5 days'}"/>
                 <Button Content="{loc:Tr '1W'}"
                         Padding="10,4"
                         MinWidth="40"
