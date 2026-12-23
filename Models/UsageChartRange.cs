@@ -17,11 +17,11 @@ public static class UsageChartScale
 {
     public static readonly (UsageChartRange Range, TimeSpan Lead)[] TrailingLeads =
     [
-        (UsageChartRange.OneDay, TimeSpan.FromHours(1)),
-        (UsageChartRange.TwoDays, TimeSpan.FromHours(3)),
-        (UsageChartRange.FiveDays, TimeSpan.FromHours(6)),
-        (UsageChartRange.OneWeek, TimeSpan.FromHours(8)),
-        (UsageChartRange.TwoWeeks, TimeSpan.FromHours(12)),
+        (UsageChartRange.OneDay, TimeSpan.FromHours(2)),
+        (UsageChartRange.TwoDays, TimeSpan.FromHours(4)),
+        (UsageChartRange.FiveDays, TimeSpan.FromHours(12)),
+        (UsageChartRange.OneWeek, TimeSpan.FromHours(16)),
+        (UsageChartRange.TwoWeeks, TimeSpan.FromHours(24)),
         (UsageChartRange.OneMonth, TimeSpan.Zero)
     ];
 }

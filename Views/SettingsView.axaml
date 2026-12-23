@@ -390,6 +390,9 @@
                                                      FontSize="12"
                                                      AutomationProperties.Name="{loc:Tr 'GitHub repository'}"/>
                                 </Grid>
+                                <Button Content="{loc:Tr 'Check for upgrades'}"
+                                        Command="{Binding CheckForUpdatesCommand}"
+                                        HorizontalAlignment="Left"/>
                                 <SelectableTextBlock Text="{Binding AboutCopyright}"
                                                      TextWrapping="Wrap"
                                                      FontSize="12"/>

@@ -122,3 +122,10 @@ benchmark-scores.json
 # Secrets
 .env*
 !.envrc
+
+# ai-i18n-tools doctor fix
+.translation-cache/*
+!.translation-cache/cache.db
+.env
+.env.local
+.env.*.local

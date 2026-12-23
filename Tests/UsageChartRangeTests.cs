@@ -650,6 +650,21 @@ public class UsageChartRangeTests
     }
 
     [Fact]
+    public void SelectIntradayMarkIndexes_KeepsTheLastIntervalMarkWhenTheTrailingSlotIsClose()
+    {
+        // 1W: a mark every 24 hour slots, then a trailing last slot a few hours later.
+        const int slotCount = 151;
+        var xs = new double[slotCount];
+        for (var i = 0; i < slotCount; i++)
+            xs[i] = i * 4;
+
+        var marked = UsageChartMath.SelectIntradayMarkIndexes(xs, step: 24, minSpacing: 48);
+
+        Assert.Equal([0, 24, 48, 72, 96, 120, 144], marked);
+        Assert.DoesNotContain(150, marked);
+    }
+
+    [Fact]
     public void DragSelection_IgnoresShortSpansAndClampsTheRest()
     {
         Assert.Null(UsageChartMath.ViewportFromDrag(1m, 9m, 0m, 100m, pixelSpan: 3, minimumPixelSpan: 4));

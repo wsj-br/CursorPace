@@ -56,6 +56,7 @@ public sealed class UiLocaleTests : IDisposable
             new IdleSync(),
             new DataBackupService(store, new EmptySampleStore()),
             new IdleRemoteSync(),
+            new IdleAppUpdate(),
             new InlineDispatcher());
         Assert.False(vm.TryWriteBackup(new ThrowOnWriteStream(), out var error));
         Assert.Equal("No se pudo escribir el archivo de copia de seguridad.", error);
@@ -67,6 +68,50 @@ public sealed class UiLocaleTests : IDisposable
         Assert.Contains("\"themeMode\": \"Light\"", json, StringComparison.Ordinal);
         Assert.Contains("\"uiLocale\": \"es\"", json, StringComparison.Ordinal);
         Assert.DoesNotContain("Claro", json, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void EnglishUk_KeepsEnglishStrings_AndUsesUkDateAndHourFormats()
+    {
+        var store = new JsonPlanStore(_directory);
+        var before = I18n.SupportedLocales.ToArray();
+        try
+        {
+            Assert.True(UiLocales.TryApplyManifest(null));
+            var vm = new MainViewModel(
+                new FixedClock(new DateTime(2026, 8, 18, 12, 0, 0)),
+                new CycleCalculator(),
+                store,
+                new NoOpStartup(),
+                new IdleSync(),
+                new DataBackupService(store, new EmptySampleStore()),
+                new IdleRemoteSync(),
+                new IdleAppUpdate(),
+                new InlineDispatcher());
+
+            vm.UiLocale = "en-GB";
+            Assert.Equal("en-GB", vm.UiLocale);
+            Assert.Equal("en-GB", CultureInfo.CurrentCulture.Name);
+            Assert.Equal("Light", new ThemeModeChoice(UiThemeMode.Light).ToString());
+            var sample = new DateTime(2026, 12, 23, 15, 4, 0);
+            var uk = CultureInfo.GetCultureInfo("en-GB");
+            Assert.Equal(sample.ToString("t", uk), sample.ToString("t", CultureInfo.CurrentCulture));
+            Assert.Equal(sample.ToString("d", uk), sample.ToString("d", CultureInfo.CurrentCulture));
+            Assert.DoesNotContain("PM", sample.ToString("t", CultureInfo.CurrentCulture), StringComparison.OrdinalIgnoreCase);
+
+            vm.UiLocale = "en";
+            Assert.Equal("en", vm.UiLocale);
+            Assert.Equal("en", CultureInfo.CurrentCulture.Name);
+            var us = CultureInfo.GetCultureInfo("en");
+            Assert.Equal(sample.ToString("t", us), sample.ToString("t", CultureInfo.CurrentCulture));
+            Assert.Contains("PM", sample.ToString("t", CultureInfo.CurrentCulture), StringComparison.OrdinalIgnoreCase);
+            Assert.Contains(vm.LanguageOptions, choice => choice.Code == "en" && choice.ToString() == "English (US)");
+            Assert.Contains(vm.LanguageOptions, choice => choice.Code == "en-GB" && choice.ToString() == "English (UK)");
+        }
+        finally
+        {
+            I18n.Configure(new I18nOptions { Locales = before });
+        }
     }
 
     [Fact]
@@ -89,7 +134,9 @@ public sealed class UiLocaleTests : IDisposable
             try
             {
                 Assert.True(UiLocales.TryApplyManifest(manifest));
-                Assert.Equal(["en", "ja"], I18n.SupportedLocales.Select(locale => locale.Code).ToArray());
+                Assert.Equal(["en", "en-GB", "ja"], I18n.SupportedLocales.Select(locale => locale.Code).ToArray());
+                Assert.Equal("English (US)", I18n.SupportedLocales[0].NativeName);
+                Assert.Equal("English (UK)", I18n.SupportedLocales[1].NativeName);
             }
             finally
             {
@@ -100,6 +147,56 @@ public sealed class UiLocaleTests : IDisposable
         {
             Directory.Delete(root, recursive: true);
         }
+    }
+
+    [Theory]
+    [InlineData("en-GB", "en-GB")]
+    [InlineData("en-US", "en")]
+    [InlineData("en-AU", "en-GB")]
+    [InlineData("de-DE", "de")]
+    [InlineData("pt-PT", "pt-BR")]
+    [InlineData("zh-CN", "zh-Hans")]
+    [InlineData("zh-TW", "zh-Hant")]
+    [InlineData("ja-JP", "ja")]
+    public void MatchCulture_MapsOsCultureToSupportedLocale(string osCulture, string expected)
+    {
+        var before = I18n.SupportedLocales.ToArray();
+        try
+        {
+            Assert.True(UiLocales.TryApplyManifest(null));
+            Assert.Equal(expected, UiLocales.MatchCulture(CultureInfo.GetCultureInfo(osCulture)));
+        }
+        finally
+        {
+            I18n.Configure(new I18nOptions { Locales = before });
+        }
+    }
+
+    [Fact]
+    public void Load_MissingSettings_PersistsDetectedLocale()
+    {
+        var before = I18n.SupportedLocales.ToArray();
+        try
+        {
+            Assert.True(UiLocales.TryApplyManifest(null));
+            var store = new JsonPlanStore(_directory);
+            var loaded = store.Load();
+            var detected = UiLocales.DetectFromOs();
+            Assert.Equal(detected, loaded.UiLocale);
+            Assert.Contains($"\"uiLocale\": \"{detected}\"", File.ReadAllText(Path.Combine(_directory, "settings.json")), StringComparison.Ordinal);
+        }
+        finally
+        {
+            I18n.Configure(new I18nOptions { Locales = before });
+        }
+    }
+
+    [Fact]
+    public void Load_SavedLocale_IsKept()
+    {
+        var store = new JsonPlanStore(_directory);
+        store.Save(new AppSettings { UiLocale = "en" });
+        Assert.Equal("en", store.Load().UiLocale);
     }
 
     [Fact]
@@ -116,8 +213,10 @@ public sealed class UiLocaleTests : IDisposable
                 Assert.True(UiLocales.TryApplyManifest(null));
                 var codes = I18n.SupportedLocales.Select(locale => locale.Code).ToArray();
                 Assert.Equal(
-                    ["en", "pt-BR", "de", "es", "fr", "hi", "ja", "ko", "zh-Hans", "zh-Hant"],
+                    ["en", "en-GB", "pt-BR", "de", "es", "fr", "hi", "ja", "ko", "zh-Hans", "zh-Hant"],
                     codes);
+                Assert.Equal("English (US)", I18n.SupportedLocales[0].NativeName);
+                Assert.Equal("English (UK)", I18n.SupportedLocales[1].NativeName);
             }
             finally
             {
@@ -207,6 +306,21 @@ public sealed class UiLocaleTests : IDisposable
     {
         public Task<RemoteSyncResult> SyncAsync(RemoteSyncLocalState local, CancellationToken cancellationToken = default) =>
             Task.FromResult(new RemoteSyncResult(false, null, null, 0, 0));
+    }
+
+    private sealed class IdleAppUpdate : IAppUpdateService
+    {
+        public AppInstallKind InstallKind => AppInstallKind.Unpackaged;
+        public bool CanInstall => false;
+        public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken = default) =>
+            Task.FromResult(AppUpdateCheckResult.Failed("Could not check for updates."));
+        public Task<AppUpdateDownloadResult> DownloadAndVerifyAsync(
+            AppUpdateRelease release,
+            IProgress<double>? progress = null,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(AppUpdateDownloadResult.Failed("Could not download the update."));
+        public AppUpdateApplyResult StartApply(string verifiedPackagePath) =>
+            AppUpdateApplyResult.Failed("This copy of CursorPace cannot install updates automatically.");
     }
 
     private sealed class InlineDispatcher : IUiDispatcher

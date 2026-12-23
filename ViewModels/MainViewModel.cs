@@ -14,6 +14,7 @@ public sealed class MainViewModel : ViewModelBase
     private readonly IUsageSyncService _sync;
     private readonly IDataBackupService _backup;
     private readonly IRemoteSyncService _remoteSync;
+    private readonly IAppUpdateService _updates;
     private readonly IUiDispatcher _dispatcher;
 
     private const string InfoCardDateTimeFormat = "dd-MMM HH:mm";
@@ -32,6 +33,8 @@ public sealed class MainViewModel : ViewModelBase
     private int _remoteSampleCount;
     private string? _remoteFailure;
     private readonly IUiTimer _remoteSyncTimer;
+    private bool _updateCheckRunning;
+    private bool _updatePromptOpen;
 
     public MainViewModel(
         IClock clock,
@@ -41,6 +44,7 @@ public sealed class MainViewModel : ViewModelBase
         IUsageSyncService sync,
         IDataBackupService backup,
         IRemoteSyncService remoteSync,
+        IAppUpdateService updates,
         IUiDispatcher dispatcher)
     {
         _clock = clock;
@@ -50,6 +54,7 @@ public sealed class MainViewModel : ViewModelBase
         _sync = sync;
         _backup = backup;
         _remoteSync = remoteSync;
+        _updates = updates;
         _dispatcher = dispatcher;
         _remoteSyncTimer = dispatcher.CreateTimer();
         _remoteSyncTimer.IsRepeating = false;
@@ -74,6 +79,7 @@ public sealed class MainViewModel : ViewModelBase
             () => !IsSyncing && (!IsCursorConnected || _sync.Status == SyncStatus.AuthRequired));
         DisconnectCommand = new AsyncRelayCommand(() => _sync.DisconnectAsync(), () => !IsSyncing && _sync.Status != SyncStatus.SignedOut);
         ResyncNowCommand = new AsyncRelayCommand(RunRemoteSyncAsync, () => !IsRemoteSyncing);
+        CheckForUpdatesCommand = new AsyncRelayCommand(CheckForUpdatesFromAboutAsync, () => !_updateCheckRunning);
 
         _sync.StateChanged += OnSyncStateChanged;
         _sync.SnapshotReceived += OnSnapshotReceived;
@@ -317,12 +323,12 @@ public sealed class MainViewModel : ViewModelBase
 
     public string UiLocale
     {
-        get => UiLocales.Normalize(_settings.UiLocale);
+        get => UiLocales.Resolve(_settings.UiLocale);
         set
         {
             var code = UiLocales.Normalize(value);
             if (string.Equals(_settings.UiLocale, code, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(UiLocales.Normalize(_settings.UiLocale), code, StringComparison.Ordinal))
+                && string.Equals(UiLocales.Resolve(_settings.UiLocale), code, StringComparison.Ordinal))
                 return;
 
             _settings.UiLocale = code;
@@ -582,6 +588,10 @@ public sealed class MainViewModel : ViewModelBase
     public ICommand SignInCommand { get; }
     public ICommand DisconnectCommand { get; }
     public ICommand ResyncNowCommand { get; }
+    public ICommand CheckForUpdatesCommand { get; }
+
+    public event EventHandler<AppUpdateRelease>? UpgradeAvailable;
+    public event EventHandler<AppUpdateUserMessage>? UpdateUserMessage;
 
     public bool CanGoToPreviousCycle => DisplayedCycleIndex > 0;
 
@@ -1028,6 +1038,98 @@ public sealed class MainViewModel : ViewModelBase
         await _sync.StartAsync(_settings.AutoSyncEnabled, _settings.SyncIntervalHours).ConfigureAwait(false);
         await RunRemoteSyncAsync().ConfigureAwait(false);
     }
+
+    public Task CheckForUpdatesOnStartupAsync() =>
+        CheckForUpdatesAsync(reportWhenCurrent: false, reportErrors: false);
+
+    public bool CanInstallUpdates => _updates.CanInstall;
+
+    public Task<AppUpdateDownloadResult> DownloadUpdateAsync(
+        AppUpdateRelease release,
+        IProgress<double>? progress,
+        CancellationToken cancellationToken = default) =>
+        _updates.DownloadAndVerifyAsync(release, progress, cancellationToken);
+
+    public AppUpdateApplyResult StartApplyUpdate(string verifiedPackagePath) =>
+        _updates.StartApply(verifiedPackagePath);
+
+    public void NotifyUpgradePromptClosed() => _updatePromptOpen = false;
+
+    private Task CheckForUpdatesFromAboutAsync() =>
+        CheckForUpdatesAsync(reportWhenCurrent: true, reportErrors: true);
+
+    private async Task CheckForUpdatesAsync(bool reportWhenCurrent, bool reportErrors)
+    {
+        if (_updateCheckRunning || _updatePromptOpen)
+            return;
+
+        _updateCheckRunning = true;
+        RaiseCheckForUpdatesCanExecute();
+        try
+        {
+            var result = await _updates.CheckAsync().ConfigureAwait(false);
+            await InvokeOnUiAsync(() => ApplyUpdateCheckResult(result, reportWhenCurrent, reportErrors))
+                .ConfigureAwait(false);
+        }
+        catch
+        {
+            if (reportErrors)
+            {
+                await InvokeOnUiAsync(() => RaiseUpdateUserMessage(
+                    T("Could not check for updates"),
+                    T("Could not check for updates."))).ConfigureAwait(false);
+            }
+        }
+        finally
+        {
+            _updateCheckRunning = false;
+            try
+            {
+                await InvokeOnUiAsync(RaiseCheckForUpdatesCanExecute).ConfigureAwait(false);
+            }
+            catch
+            {
+            }
+        }
+    }
+
+    private void ApplyUpdateCheckResult(AppUpdateCheckResult result, bool reportWhenCurrent, bool reportErrors)
+    {
+        if (!result.Success)
+        {
+            if (reportErrors)
+            {
+                RaiseUpdateUserMessage(
+                    T("Could not check for updates"),
+                    UiText.Translate(result.ErrorMessage ?? "Could not check for updates."));
+            }
+
+            return;
+        }
+
+        if (result.UpdateAvailable && result.Release != null)
+        {
+            if (_updatePromptOpen)
+                return;
+
+            _updatePromptOpen = true;
+            UpgradeAvailable?.Invoke(this, result.Release);
+            return;
+        }
+
+        if (reportWhenCurrent)
+        {
+            RaiseUpdateUserMessage(
+                T("No updates available"),
+                T("CursorPace {0} is up to date.", AppInfo.Current.Version));
+        }
+    }
+
+    private void RaiseUpdateUserMessage(string title, string body) =>
+        UpdateUserMessage?.Invoke(this, new AppUpdateUserMessage(title, body));
+
+    private void RaiseCheckForUpdatesCanExecute() =>
+        ((AsyncRelayCommand)CheckForUpdatesCommand).RaiseCanExecuteChanged();
 
     public async Task RunRemoteSyncAsync()
     {
@@ -1524,7 +1626,7 @@ public sealed class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(RemoteSyncApiKey));
         OnPropertyChanged(nameof(RemoteSyncMachineName));
         _lastRemoteSyncFailed = false;
-        ApplyUiLocale(UiLocales.Normalize(_settings.UiLocale));
+        ApplyUiLocale(UiLocales.Resolve(_settings.UiLocale));
         OnPropertyChanged(nameof(UiLocale));
         ShowIdleRemoteSyncStatus();
         RaiseRemoteSyncIndicatorChanged();

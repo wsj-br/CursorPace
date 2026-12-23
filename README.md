@@ -33,6 +33,8 @@ Sign in uses an embedded native WebView (WebView2 on Windows, WKWebView on macOS
 4. **macOS**: open the DMG, drag `CursorPace.app` to Applications, then open it. If Gatekeeper blocks the unsigned app, right-click **Open** once, then choose **Open Anyway** in **System Settings → Privacy & Security**.
 5. Sign in to Cursor. On Linux, the desktop menu launcher opens the window directly. If you start the executable and it opens in the notification tray, open the window from the tray icon or launch with `--show`.
 
+Packaged installs check this repository's Releases page on startup. If a newer version exists, the window opens with **Upgrade** or **Skip**. **Skip** asks again the next time the app starts. **Upgrade** downloads the matching package, verifies its SHA-256 checksum, installs it, and restarts. **Settings** → **About** → **Check for upgrades** runs the same check. A Linux `.deb` upgrade asks for administrator permission. An unpackaged build (for example `dotnet run`) can report a new version and open the Releases page, but it does not replace itself. Builds older than the first release that includes this check still need one manual upgrade. Unsigned Windows and macOS packages may still show SmartScreen or Gatekeeper.
+
 See [QUICKSTART.md](QUICKSTART.md) for first-run setup, Cursor account sign-in, the usage chart, tray behavior, and troubleshooting.
 
 On macOS 15 or later, connecting to a sync server on your LAN may prompt for **Local Network** access. If the unsigned app still can't connect after you allow it, see [macOS local sync workarounds](QUICKSTART.md#macos-local-sync-workarounds) for VPN, Terminal, and single-host exception options that don't require signing the app.
@@ -44,8 +46,9 @@ On macOS 15 or later, connecting to a sync server on your LAN may prompt for **L
 - Summary cards for the cycle dates, each model's forecast, and the latest reading versus the expected pace
 - Chart ranges **1D**, **2D**, **5D**, **1W**, **2W**, and **1M**, with drag-to-zoom and a pointer readout. Ranges shorter than **1M** leave a few hours after the current time so the lines stop before the right edge
 - Closes to the notification tray. Optional launch at login. A second launch opens the window that is already running
-- Light, dark, or system theme, and a language choice taken from the `locales/ui-languages.json` embedded in the application. English is the only choice when that manifest cannot be read. The window remembers its size, position, and maximized state
+- Light, dark, or system theme, and a language choice taken from the `locales/ui-languages.json` embedded in the application. The menu labels English as **English (US)** and also offers **English (UK)**, which keeps the English strings and uses UK date and hour formats. The first launch, and any later start with no saved language, picks the closest supported locale from the operating system. English (US) and English (UK) are the choices when that manifest cannot be read. The window remembers its size, position, and maximized state
 - Export usage as CSV, and back up or restore settings and samples
+- Check GitHub Releases on startup, or from **Settings** → **About**, and install a newer packaged build
 - **Optional.** [CursorPace Sync Server](https://github.com/wsj-br/CursorPace-SyncServer) keeps CursorPace installs on a local network synchronized. It shares usage samples and billing-cycle bounds, so a Mac, a Windows PC, and a Linux machine in the same development environment show the same chart. Install and run the server from that repository.
 
 ## Build from source

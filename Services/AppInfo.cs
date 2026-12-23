@@ -7,10 +7,14 @@ public sealed class AppInfo
 {
     public const string LicenseName = "MIT License";
     public const string RepositoryUrl = "https://github.com/wsj-br/CursorPace";
+    public const string ReleasesUrl = "https://github.com/wsj-br/CursorPace/releases/latest";
+    public const string LatestReleaseApiUrl = "https://api.github.com/repos/wsj-br/CursorPace/releases/latest";
     public const string SyncServerRepositoryUrl = "https://github.com/wsj-br/CursorPace-SyncServer";
     public const string BuildDateMetadataKey = "BuildDateUtc";
 
     public static Uri RepositoryUri { get; } = new(RepositoryUrl, UriKind.Absolute);
+
+    public static Uri ReleasesUri { get; } = new(ReleasesUrl, UriKind.Absolute);
 
     public static Uri SyncServerRepositoryUri { get; } = new(SyncServerRepositoryUrl, UriKind.Absolute);
 

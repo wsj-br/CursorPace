@@ -60,7 +60,8 @@ namespace CursorPace
         // ai-i18n-tools-locales: start
         private static readonly LocaleInfo[] BuiltInLocales = new LocaleInfo[]
         {
-            new LocaleInfo("en", "English", "English"),
+            new LocaleInfo("en", "English (US)", "English (US)"),
+            new LocaleInfo("en-GB", "English (UK)", "English (United Kingdom)"),
             new LocaleInfo("es", "Español", "Spanish"),
             new LocaleInfo("pt-BR", "Português (Brasil)", "Portuguese (Brazil)"),
             new LocaleInfo("de", "Deutsch", "German"),

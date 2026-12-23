@@ -8,6 +8,14 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-12-23
+
+- **Added**: settings - **Language** labels English as **English (US)** and adds **English (UK)**. UK keeps the English strings and uses UK date and hour formats.
+- **Added**: settings - the first launch, and any start with no saved `uiLocale`, picks the closest supported language from the operating system and stores it.
+- **Fixed**: chart - on an intraday range such as **1W**, the last regular grid line stays visible when the trailing hours after the clock sit inside the label gap.
+- **Fixed**: window - the forecast card keeps the catch-up wait (`in …`) inside the card instead of clipping it to a leftover `in` in the gap beside **Last measure**.
+- **Added**: install - check GitHub Releases on startup and from Settings **About** → **Check for upgrades**. A newer version shows **Upgrade** / **Skip**; Skip asks again on the next start. Packaged installs download, verify the `.sha256`, install, and restart. Unpackaged runs open the Releases page.
+- **Changed**: window - the main window title and title-bar label read `CursorPace - GrokBuildPace`.
 - **Added**: ci - `scripts/cleanup-actions.sh` deletes failed GitHub Actions runs, keeps the newest successful `Release` runs, and deletes every successful Dependabot Updates run.
 
 ## [0.5.0] - 2026-12-13

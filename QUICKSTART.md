@@ -16,6 +16,8 @@ Download a build from this repository's Releases page.
 
 **macOS.** Open `CursorPace-*-osx-arm64.dmg` (Apple Silicon) or `*-osx-x64.dmg` (Intel) and drag `CursorPace.app` to Applications. If Gatekeeper blocks the unsigned app, right-click **Open** once, then choose **Open Anyway** in **System Settings → Privacy & Security**.
 
+After a packaged install, CursorPace checks GitHub Releases on startup. If a newer version is available, the window opens even when the app started in the tray, and you can choose **Upgrade** or **Skip**. **Skip** does not remember the choice; the next start asks again. **Upgrade** downloads the package for this install, checks the published SHA-256 file, installs it, and restarts. Use **Settings** → **About** → **Check for upgrades** to check immediately. If you are already on the latest version, the app says so. A Debian package upgrade asks for administrator permission. An unpackaged build opens the Releases page instead of installing. The first release that includes this check cannot update an older install by itself; install that release once by hand.
+
 ## First run
 
 **Start in notification tray** is on by default, so the first launch may show only the tray icon. Open the window from that icon, or launch with `--show`. On Linux, the desktop menu launcher opens the window directly.
@@ -40,7 +42,7 @@ With **Update usage automatically** on, refreshes fall on a 1, 2, 4, 6, or 12 ho
 Three cards sit above the chart:
 
 - **Cycle start** and **Next renewal**. On the live cycle, the time remaining sits beside the renewal date.
-- A forecast for each model. Inside the cycle this is the run-out time. When the reading is above the dashed expected line, a smaller line under it says when that line catches the reading if usage stops. With no run-out estimate, an above-line reading shows that catch-up time instead. On or below the line it is the projected percent at renewal. On the live cycle, a date includes the wait beside it.
+- A forecast for each model. Inside the cycle this is the run-out time. When the reading is above the dashed expected line, a smaller line under it says when that line catches the reading if usage stops. With no run-out estimate, an above-line reading shows that catch-up time instead. On or below the line it is the projected percent at renewal. On the live cycle, a date includes the wait; the catch-up line wraps inside the card when the window is narrow.
 - **Last measure**: the newest sample in this cycle, with Cursor %, Other %, Expected usage %, and how far each series is from that pace.
 
 Previous and Next on the month heading move through stored cycles. Under that heading, `Cursor dd-MMM HH:mm` is the latest refresh. A red dot means the account is signed out or the refresh failed. Click it to open **Cursor account**. When a sync server is configured, **Sync server** and its last success time appear there too. A red dot means the last attempt failed. Click it to open **Sync Server**.
@@ -86,11 +88,11 @@ Settings replace the chart. **Back**, or the **Settings** heading, returns to it
 
 | Tab | What you can set |
 | --- | --- |
-| Startup & Display | **Launch at login**, **Start in notification tray**, theme (System, Light, or Dark), **Language** (the locales in the embedded `locales/ui-languages.json`, or English when that manifest cannot be read), and **Every sample up to** |
+| Startup & Display | **Launch at login**, **Start in notification tray**, theme (System, Light, or Dark), **Language** (the locales in the embedded `locales/ui-languages.json`, with English labelled **English (US)** and **English (UK)** added for UK date and hour formats; the first launch uses the operating system locale; English (US) and English (UK) when that manifest cannot be read), and **Every sample up to** |
 | Cursor account | **Sign in** (hidden while connected), **Refresh now**, **Sign out**, and automatic refresh at 1, 2, 4, 6, or 12 hours |
 | Sync Server | **Sync with server**, server URL, API token, machine name (the hostname by default), and **Re-sync now**. The link opens the sync server repository |
 | Export & Backup | **Export Cycle CSV** for the cycle on screen, **Export Usage** for every stored sample while signed in, and **Backup** / **Restore** of settings and samples as one zip. **Open Folder** opens the destination |
-| About | Version, UTC build date and time, copyright, MIT license, and the GitHub repository |
+| About | Version, UTC build date and time, copyright, MIT license, the GitHub repository, and **Check for upgrades** |
 
 Backup and Restore leave the Cursor sign-in on this machine.
 

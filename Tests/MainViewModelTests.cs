@@ -731,6 +731,72 @@ public class MainViewModelTests
         Assert.Equal(AppInfo.LicenseName, vm.AboutLicense);
         Assert.Equal(AppInfo.RepositoryUrl, vm.AboutRepositoryUrl);
         Assert.Equal(AppInfo.RepositoryUri, vm.AboutRepositoryUri);
+        Assert.NotNull(vm.CheckForUpdatesCommand);
+    }
+
+    [Fact]
+    public async Task CheckForUpdatesOnStartup_WhenNewer_RaisesPromptWithoutSavingSkip()
+    {
+        var store = new FakePlanStore();
+        var updates = new FakeAppUpdate
+        {
+            Result = AppUpdateCheckResult.Available(
+                new AppUpdateRelease("9.9.9", "v9.9.9", AppInfo.ReleasesUri, []))
+        };
+        var vm = CreateViewModel(
+            new FakeSync(),
+            store,
+            new FakeStartup(),
+            new FakeClock(),
+            new FakeRemoteSync(),
+            new FakeDispatcher(),
+            updates);
+        AppUpdateRelease? prompted = null;
+        vm.UpgradeAvailable += (_, release) => prompted = release;
+        var saveCount = store.SaveCount;
+
+        await vm.CheckForUpdatesOnStartupAsync();
+
+        Assert.Equal(1, updates.CheckCount);
+        Assert.NotNull(prompted);
+        Assert.Equal("9.9.9", prompted.Version);
+        Assert.Equal(saveCount, store.SaveCount);
+
+        vm.NotifyUpgradePromptClosed();
+        prompted = null;
+        await vm.CheckForUpdatesOnStartupAsync();
+        Assert.Equal(2, updates.CheckCount);
+        Assert.NotNull(prompted);
+    }
+
+    [Fact]
+    public async Task CheckForUpdatesFromAbout_WhenCurrent_RaisesUpToDateMessage()
+    {
+        var updates = new FakeAppUpdate();
+        var vm = CreateViewModel(
+            new FakeSync(),
+            new FakePlanStore(),
+            new FakeStartup(),
+            new FakeClock(),
+            new FakeRemoteSync(),
+            new FakeDispatcher(),
+            updates);
+        AppUpdateUserMessage? message = null;
+        vm.UpdateUserMessage += (_, value) => message = value;
+
+        vm.CheckForUpdatesCommand.Execute(null);
+        await WaitForCheckAsync(updates);
+
+        Assert.NotNull(message);
+        Assert.Equal("No updates available", message.Title);
+        Assert.Contains(AppInfo.Current.Version, message.Body, StringComparison.Ordinal);
+    }
+
+    private static async Task WaitForCheckAsync(FakeAppUpdate updates)
+    {
+        for (var i = 0; i < 50 && updates.CheckCount == 0; i++)
+            await Task.Delay(10);
+        await Task.Delay(10);
     }
 
     [Fact]
@@ -1606,7 +1672,8 @@ public class MainViewModelTests
         FakeStartup startup,
         FakeClock clock,
         FakeRemoteSync remoteSync,
-        FakeDispatcher dispatcher) =>
+        FakeDispatcher dispatcher,
+        FakeAppUpdate? updates = null) =>
         new(
             clock,
             new CycleCalculator(),
@@ -1615,6 +1682,7 @@ public class MainViewModelTests
             sync,
             new DataBackupService(store, sync.SampleStore),
             remoteSync,
+            updates ?? new FakeAppUpdate(),
             dispatcher);
 
     private static MainViewModel CreateInitializedViewModel(bool signedIn, FakePlanStore? store = null)
@@ -1807,6 +1875,30 @@ public class MainViewModelTests
             SyncCount++;
             return Task.FromResult(Result);
         }
+    }
+
+    private sealed class FakeAppUpdate : IAppUpdateService
+    {
+        public AppInstallKind InstallKind { get; set; } = AppInstallKind.Unpackaged;
+        public bool CanInstall => AppInstallDetector.CanInstall(InstallKind);
+        public AppUpdateCheckResult Result { get; set; } =
+            AppUpdateCheckResult.UpToDate(new AppUpdateRelease("0.5.1", "v0.5.1", AppInfo.ReleasesUri, []));
+        public int CheckCount { get; private set; }
+
+        public Task<AppUpdateCheckResult> CheckAsync(CancellationToken cancellationToken = default)
+        {
+            CheckCount++;
+            return Task.FromResult(Result);
+        }
+
+        public Task<AppUpdateDownloadResult> DownloadAndVerifyAsync(
+            AppUpdateRelease release,
+            IProgress<double>? progress = null,
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult(AppUpdateDownloadResult.Failed("Could not download the update."));
+
+        public AppUpdateApplyResult StartApply(string verifiedPackagePath) =>
+            AppUpdateApplyResult.Failed("Could not start the update installer.");
     }
 
     private sealed class FakeDispatcher : IUiDispatcher

@@ -1,9 +1,15 @@
+using System.Globalization;
 using System.Text.Json;
 
 namespace CursorPace.Services;
 
 public static class UiLocales
 {
+    internal const string EnglishUsLabel = "English (US)";
+    internal const string EnglishUkCode = "en-GB";
+    internal const string EnglishUkLabel = "English (UK)";
+    internal const string EnglishUkEnglishName = "English (United Kingdom)";
+
     private static readonly JsonSerializerOptions ManifestOptions = new()
     {
         PropertyNameCaseInsensitive = true
@@ -13,6 +19,73 @@ public static class UiLocales
     {
         var canonical = CanonicalOrNull(code);
         return canonical ?? SourceLocale;
+    }
+
+    public static string Resolve(string? code)
+    {
+        return CanonicalOrNull(code) ?? DetectFromOs();
+    }
+
+    public static string DetectFromOs()
+    {
+        return MatchCulture(CultureInfo.CurrentUICulture);
+    }
+
+    internal static string MatchCulture(CultureInfo culture)
+    {
+        if (string.Equals(culture.TwoLetterISOLanguageName, "en", StringComparison.OrdinalIgnoreCase))
+            return MatchEnglish(culture);
+
+        var current = culture;
+        while (true)
+        {
+            var matched = CanonicalOrNull(current.Name);
+            if (matched != null)
+                return matched;
+
+            var parent = current.Parent;
+            if (string.IsNullOrEmpty(parent.Name) || parent.Name == current.Name)
+                break;
+            current = parent;
+        }
+
+        var language = culture.TwoLetterISOLanguageName;
+        if (string.Equals(language, "pt", StringComparison.OrdinalIgnoreCase)
+            && CanonicalOrNull("pt-BR") != null)
+            return "pt-BR";
+
+        if (string.Equals(language, "zh", StringComparison.OrdinalIgnoreCase))
+        {
+            var script = culture.Name.Contains("Hant", StringComparison.OrdinalIgnoreCase)
+                || culture.Name.EndsWith("TW", StringComparison.OrdinalIgnoreCase)
+                || culture.Name.EndsWith("HK", StringComparison.OrdinalIgnoreCase)
+                || culture.Name.EndsWith("MO", StringComparison.OrdinalIgnoreCase)
+                ? "zh-Hant"
+                : "zh-Hans";
+            var matched = CanonicalOrNull(script);
+            if (matched != null)
+                return matched;
+        }
+
+        return SourceLocale;
+    }
+
+    private static string MatchEnglish(CultureInfo culture)
+    {
+        var exact = CanonicalOrNull(culture.Name);
+        if (exact != null && !string.Equals(exact, SourceLocale, StringComparison.OrdinalIgnoreCase))
+            return exact;
+
+        if (string.Equals(culture.Name, SourceLocale, StringComparison.OrdinalIgnoreCase)
+            || string.Equals(culture.Name, "en-US", StringComparison.OrdinalIgnoreCase))
+            return SourceLocale;
+
+        var pattern = culture.DateTimeFormat.ShortDatePattern.TrimStart();
+        if (pattern.StartsWith("d", StringComparison.OrdinalIgnoreCase)
+            && CanonicalOrNull(EnglishUkCode) != null)
+            return EnglishUkCode;
+
+        return SourceLocale;
     }
 
     public static string? CanonicalOrNull(string? code)
@@ -78,9 +151,60 @@ public static class UiLocales
         Configure(new I18nOptions
         {
             SourceLocale = SourceLocale,
-            Locales = locales
+            Locales = WithFormattingLocales(locales)
         });
     }
+
+    // Translation catalogs stay on `en`. The Language menu labels that source
+    // locale English (US) and adds English (UK) so date and hour formats can
+    // follow en-GB while the UI strings stay English.
+    private static LocaleInfo[] WithFormattingLocales(LocaleInfo[] locales)
+    {
+        var result = new List<LocaleInfo>(locales.Length + 1);
+        var sawUk = false;
+        foreach (var locale in locales)
+        {
+            if (string.Equals(locale.Code, EnglishUkCode, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!sawUk)
+                {
+                    result.Add(EnglishUk());
+                    sawUk = true;
+                }
+                continue;
+            }
+
+            if (string.Equals(locale.Code, SourceLocale, StringComparison.OrdinalIgnoreCase))
+            {
+                result.Add(EnglishUs());
+                if (!sawUk && !ContainsCode(locales, EnglishUkCode))
+                {
+                    result.Add(EnglishUk());
+                    sawUk = true;
+                }
+                continue;
+            }
+
+            result.Add(locale);
+        }
+
+        return result.ToArray();
+    }
+
+    private static bool ContainsCode(LocaleInfo[] locales, string code)
+    {
+        foreach (var locale in locales)
+        {
+            if (string.Equals(locale.Code, code, StringComparison.OrdinalIgnoreCase))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static LocaleInfo EnglishUs() => new(SourceLocale, EnglishUsLabel, EnglishUsLabel);
+
+    private static LocaleInfo EnglishUk() => new(EnglishUkCode, EnglishUkLabel, EnglishUkEnglishName);
 
     private static LocaleInfo SourceLanguage()
     {
@@ -90,7 +214,7 @@ public static class UiLocales
                 return locale;
         }
 
-        return new LocaleInfo(SourceLocale, "English", "English");
+        return EnglishUs();
     }
 
     // bin/Debug/net10.0 is three levels down from the repo, and the test output is four.

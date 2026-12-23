@@ -57,6 +57,35 @@ public static class UsageChartMath
         return indexes;
     }
 
+    /// <summary>
+    /// Keeps regular interval marks even when the trailing last slot sits inside the label gap.
+    /// A last slot that is not on the interval is omitted when it would crowd the previous mark.
+    /// </summary>
+    public static List<int> SelectIntradayMarkIndexes(
+        IReadOnlyList<double> slotStartXs,
+        int step,
+        double minSpacing)
+    {
+        ArgumentNullException.ThrowIfNull(slotStartXs);
+        var indexes = IntradayLabelIndexes(slotStartXs.Count, step);
+        if (indexes.Count == 0)
+            return indexes;
+
+        var marked = new List<int>();
+        double? previousX = null;
+        foreach (var index in indexes)
+        {
+            var x = slotStartXs[index];
+            if (previousX is { } prior && x - prior < minSpacing)
+                continue;
+
+            marked.Add(index);
+            previousX = x;
+        }
+
+        return marked;
+    }
+
     public static string Label(UsageChartRange range) =>
         range switch
         {

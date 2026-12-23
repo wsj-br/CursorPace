@@ -1,4 +1,5 @@
 Original language string,locale,Translation,Force,Context
 Cursor,*,Cursor,true,Product name
 CursorPace,*,CursorPace,true,Product name
+GrokBuildPace,*,GrokBuildPace,true,Product name
 Anthropic,*,Anthropic,true,Product name

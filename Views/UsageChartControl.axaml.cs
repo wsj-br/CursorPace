@@ -643,23 +643,13 @@ public partial class UsageChartControl : UserControl
         var sample = new DateTime(2000, 1, 1, 22, 0, 0).ToString("t", CultureInfo.CurrentCulture);
         var minSpacing = MinimumTextSpacing(sample);
         var step = UsageChartMath.IntradayLabelStep(labelled.Count, plot.Width, minSpacing);
-        var indexes = UsageChartMath.IntradayLabelIndexes(labelled.Count, step);
-        var lastIndex = indexes[^1];
-        var lastX = MapX(labelled[lastIndex].StartX, plot, xMin, xMax);
-        var marked = new List<UsageChartSlot>();
-        double? previousX = null;
-        foreach (var index in indexes)
-        {
-            var x = MapX(labelled[index].StartX, plot, xMin, xMax);
-            var isLast = index == lastIndex;
-            if (!isLast && (lastX - x < minSpacing || previousX is { } prior && x - prior < minSpacing))
-                continue;
-            if (isLast && previousX is { } priorLast && x - priorLast < minSpacing && marked.Count > 0)
-                marked.RemoveAt(marked.Count - 1);
-            marked.Add(labelled[index]);
-            previousX = x;
-        }
+        var xs = new double[labelled.Count];
+        for (var i = 0; i < labelled.Count; i++)
+            xs[i] = MapX(labelled[i].StartX, plot, xMin, xMax);
 
+        var marked = new List<UsageChartSlot>();
+        foreach (var index in UsageChartMath.SelectIntradayMarkIndexes(xs, step, minSpacing))
+            marked.Add(labelled[index]);
         return marked;
     }
 

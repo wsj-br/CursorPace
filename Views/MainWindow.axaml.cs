@@ -1,9 +1,11 @@
 using Avalonia;
 using Avalonia.Automation;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using CursorPace.Models;
 using CursorPace.Services;
 using CursorPace.ViewModels;
 
@@ -24,6 +26,7 @@ public partial class MainWindow : Window
     private WindowState _restoreWindowState = WindowState.Normal;
     private bool _restorePlacementPending;
     private bool _concealUntilPlaced;
+    private bool _upgradeFlowRunning;
 
     public MainViewModel ViewModel => _viewModel;
 
@@ -65,6 +68,8 @@ public partial class MainWindow : Window
         PropertyChanged += OnWindowPropertyChanged;
         Closing += OnWindowClosing;
         KeyDown += OnWindowKeyDown;
+        _viewModel.UpgradeAvailable += OnUpgradeAvailable;
+        _viewModel.UpdateUserMessage += OnUpdateUserMessage;
     }
 
     private void OnWindowKeyDown(object? sender, KeyEventArgs e)
@@ -75,7 +80,7 @@ public partial class MainWindow : Window
 
     private void SetupWindow()
     {
-        Title = T("CursorPace");
+        Title = T("CursorPace - GrokBuildPace");
         MinWidth = DefaultWindowWidth;
         MinHeight = DefaultWindowHeight;
         Width = DefaultWindowWidth;
@@ -106,6 +111,105 @@ public partial class MainWindow : Window
         Topmost = true;
         Topmost = false;
         _viewModel.CheckForNewDay();
+    }
+
+    private async void OnUpgradeAvailable(object? sender, AppUpdateRelease release)
+    {
+        if (_upgradeFlowRunning)
+        {
+            _viewModel.NotifyUpgradePromptClosed();
+            return;
+        }
+
+        _upgradeFlowRunning = true;
+        try
+        {
+            EnsureVisibleForModal();
+            var accepted = await ConfirmDialog.ConfirmAsync(
+                this,
+                T("Update available"),
+                T("CursorPace {0} is available. Upgrade now?", release.Version),
+                T("Upgrade"),
+                T("Skip"));
+            if (!accepted)
+                return;
+
+            if (!_viewModel.CanInstallUpdates)
+            {
+                if (!UrlOpener.TryOpen(AppInfo.ReleasesUri, out var openError))
+                {
+                    await ConfirmDialog.ShowMessageAsync(
+                        this,
+                        T("Update available"),
+                        UiText.Translate(openError ?? "Could not open the download page."));
+                    return;
+                }
+
+                await ConfirmDialog.ShowMessageAsync(
+                    this,
+                    T("Update available"),
+                    T("This copy of CursorPace cannot install updates automatically. Download the new version from the Releases page."));
+                return;
+            }
+
+            var progress = new UpdateProgressDialog();
+            progress.Show(this);
+            try
+            {
+                var download = await _viewModel.DownloadUpdateAsync(
+                    release,
+                    new Progress<double>(progress.Report));
+                if (!download.Success || string.IsNullOrWhiteSpace(download.FilePath))
+                {
+                    progress.Close();
+                    await ConfirmDialog.ShowMessageAsync(
+                        this,
+                        T("Update failed"),
+                        UiText.Translate(download.ErrorMessage ?? "Could not download the update."));
+                    return;
+                }
+
+                progress.SetStatus(T("Installing the update..."));
+                progress.Report(-1);
+                var apply = _viewModel.StartApplyUpdate(download.FilePath);
+                if (!apply.Success)
+                {
+                    progress.Close();
+                    await ConfirmDialog.ShowMessageAsync(
+                        this,
+                        T("Update failed"),
+                        UiText.Translate(apply.ErrorMessage ?? "Could not start the update installer."));
+                    return;
+                }
+
+                progress.SetStatus(T("Restarting CursorPace..."));
+                if (Avalonia.Application.Current is App app)
+                    app.Quit();
+            }
+            finally
+            {
+                if (progress.IsVisible)
+                    progress.Close();
+            }
+        }
+        finally
+        {
+            _upgradeFlowRunning = false;
+            _viewModel.NotifyUpgradePromptClosed();
+        }
+    }
+
+    private async void OnUpdateUserMessage(object? sender, AppUpdateUserMessage message)
+    {
+        EnsureVisibleForModal();
+        await ConfirmDialog.ShowMessageAsync(this, message.Title, message.Body);
+    }
+
+    private void EnsureVisibleForModal()
+    {
+        if (Avalonia.Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            desktop.MainWindow ??= this;
+        BringToFront();
     }
 
     private void OnWindowClosing(object? sender, WindowClosingEventArgs e)
@@ -376,7 +480,7 @@ public partial class MainWindow : Window
     private void OnLocaleChanged()
     {
         TrExtension.ApplyFlowDirection(this);
-        Title = T("CursorPace");
+        Title = T("CursorPace - GrokBuildPace");
         UpdateMaximizeCaption();
     }
 

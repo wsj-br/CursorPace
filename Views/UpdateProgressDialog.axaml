@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CursorPace"
+        x:Class="CursorPace.Views.UpdateProgressDialog"
+        Width="420"
+        SizeToContent="Height"
+        CanResize="False"
+        CanMaximize="False"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <StackPanel Margin="24" Spacing="12">
+        <SelectableTextBlock x:Name="TitleText"
+                             FontSize="18"
+                             FontWeight="SemiBold"
+                             TextWrapping="Wrap"/>
+        <SelectableTextBlock x:Name="StatusText"
+                             TextWrapping="Wrap"
+                             Opacity="0.85"/>
+        <ProgressBar x:Name="ProgressBar"
+                     Minimum="0"
+                     Maximum="1"
+                     Height="8"/>
+    </StackPanel>
+</Window>

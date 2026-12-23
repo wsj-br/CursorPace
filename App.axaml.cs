@@ -38,16 +38,17 @@ public partial class App : Application
         var calculator = new CycleCalculator();
         UiLocales.TryApplyFromDisk();
         var store = new JsonPlanStore();
-        ApplyUiLocale(store.Load().UiLocale);
+        ApplyUiLocale(UiLocales.Resolve(store.Load().UiLocale));
         var startupReg = StartupRegistration.Create();
         var sampleStore = new JsonUsageSampleStore();
         var usageClient = new NativeWebViewCursorUsageClient(_dispatcher);
         var sync = new UsageSyncService(_dispatcher, usageClient, sampleStore, clock, store);
         var backup = new DataBackupService(store, sampleStore);
         var remoteSync = new RemoteSyncService();
+        var updates = new AppUpdateService();
         _syncService = sync;
 
-        _viewModel = new MainViewModel(clock, calculator, store, startupReg, sync, backup, remoteSync, _dispatcher);
+        _viewModel = new MainViewModel(clock, calculator, store, startupReg, sync, backup, remoteSync, updates, _dispatcher);
         ApplyTheme(_viewModel.ThemeMode);
         LinuxDesktopIntegration.EnsureUserEntry();
         MacDesktopIntegration.EnsureDockIcon();
@@ -79,7 +80,11 @@ public partial class App : Application
         // that loop, so the window and tray icon never appear. Two posted turns
         // also let the Linux opacity-0 placement reveal run before the fetch.
         _dispatcher.Post(() =>
-            _dispatcher.Post(() => _ = _viewModel.StartSyncAsync()));
+            _dispatcher.Post(() =>
+            {
+                _ = _viewModel.StartSyncAsync();
+                _ = _viewModel.CheckForUpdatesOnStartupAsync();
+            }));
 
         base.OnFrameworkInitializationCompleted();
     }
@@ -94,7 +99,7 @@ public partial class App : Application
 
     private static void ApplyUiLocale(string? code)
     {
-        var resolved = UiLocales.Normalize(code);
+        var resolved = UiLocales.Resolve(code);
         var culture = CultureInfo.GetCultureInfo(resolved);
         CultureInfo.CurrentCulture = culture;
         CultureInfo.CurrentUICulture = culture;

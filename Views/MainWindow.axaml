@@ -6,7 +6,7 @@
         xmlns:chrome="using:Avalonia.Controls.Chrome"
         x:Class="CursorPace.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="{loc:Tr 'CursorPace'}"
+        Title="{loc:Tr 'CursorPace - GrokBuildPace'}"
         Width="760"
         Height="787"
         MinWidth="760"
@@ -36,7 +36,7 @@
                     chrome:WindowDecorationProperties.ElementRole="TitleBar">
             <Grid ColumnDefinitions="*,Auto">
                 <TextBlock Grid.Column="0"
-                           Text="{loc:Tr 'CursorPace'}"
+                           Text="{loc:Tr 'CursorPace - GrokBuildPace'}"
                            VerticalAlignment="Center"
                            FontSize="12"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4"
@@ -167,6 +167,7 @@
 
                         <Border Grid.Column="0"
                                 HorizontalAlignment="Stretch"
+                                ClipToBounds="True"
                                 Background="{DynamicResource CardBackgroundBrush}"
                                 BorderBrush="{DynamicResource CardStrokeBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="14,10">
@@ -180,24 +181,27 @@
                                 </StackPanel>
                                 <StackPanel>
                                     <TextBlock Text="{loc:Tr 'Next renewal'}" Opacity="0.6" FontSize="11"/>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0">
                                         <SelectableTextBlock Text="{Binding NextRenewalText}"
-                                                             TextWrapping="NoWrap"
+                                                             TextWrapping="Wrap"
                                                              FontWeight="SemiBold"
                                                              FontSize="14"
                                                              VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding NextRenewalWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding NextRenewalWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding NextRenewalHasWait}"/>
-                                    </StackPanel>
+                                    </Grid>
                                 </StackPanel>
                             </StackPanel>
                         </Border>
 
                         <Border Grid.Column="1"
                                 HorizontalAlignment="Stretch"
+                                ClipToBounds="True"
                                 Background="{DynamicResource CardBackgroundBrush}"
                                 BorderBrush="{DynamicResource CardStrokeBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="14,10">
@@ -205,47 +209,54 @@
                                 <StackPanel>
                                     <TextBlock Text="{Binding CursorForecastLabel}" Opacity="0.6" FontSize="11"
                                                TextWrapping="Wrap"/>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding CursorForecastIsBackOnPace}">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding CursorForecastIsBackOnPace}">
                                         <SelectableTextBlock Text="{Binding CursorForecastText}"
-                                                             TextWrapping="NoWrap"
+                                                             TextWrapping="Wrap"
                                                              FontWeight="SemiBold"
                                                              FontSize="14"
                                                              VerticalAlignment="Center"
                                                              ToolTip.Tip="{Binding CursorForecastHint}"/>
-                                        <TextBlock Text="{Binding CursorForecastWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding CursorForecastWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding CursorForecastHasWait}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding CursorForecastIsRunOut}">
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding CursorForecastIsRunOut}">
                                         <SelectableTextBlock Text="{Binding CursorForecastText}"
-                                                             TextWrapping="NoWrap"
+                                                             TextWrapping="Wrap"
                                                              FontWeight="SemiBold"
                                                              Foreground="{DynamicResource ThemeAccentBrush}"
                                                              FontSize="14"
                                                              VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding CursorForecastWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding CursorForecastWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding CursorForecastHasWait}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding CursorForecastHasPace}"
-                                                ToolTip.Tip="{Binding CursorForecastHint}">
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding CursorForecastHasPace}"
+                                          ToolTip.Tip="{Binding CursorForecastHint}">
                                         <TextBlock Text="{Binding CursorForecastPaceText}"
                                                    Opacity="0.75"
                                                    FontSize="11"
+                                                   TextWrapping="Wrap"
                                                    VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding CursorForecastPaceWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding CursorForecastPaceWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding CursorForecastHasPaceWait}"/>
-                                    </StackPanel>
+                                    </Grid>
                                     <SelectableTextBlock Text="{Binding CursorForecastText}"
                                                          TextWrapping="Wrap"
                                                          FontWeight="SemiBold"
@@ -261,47 +272,54 @@
                                 <StackPanel>
                                     <TextBlock Text="{Binding OtherForecastLabel}" Opacity="0.6" FontSize="11"
                                                TextWrapping="Wrap"/>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding OtherForecastIsBackOnPace}">
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding OtherForecastIsBackOnPace}">
                                         <SelectableTextBlock Text="{Binding OtherForecastText}"
-                                                             TextWrapping="NoWrap"
+                                                             TextWrapping="Wrap"
                                                              FontWeight="SemiBold"
                                                              FontSize="14"
                                                              VerticalAlignment="Center"
                                                              ToolTip.Tip="{Binding OtherForecastHint}"/>
-                                        <TextBlock Text="{Binding OtherForecastWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding OtherForecastWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding OtherForecastHasWait}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding OtherForecastIsRunOut}">
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding OtherForecastIsRunOut}">
                                         <SelectableTextBlock Text="{Binding OtherForecastText}"
-                                                             TextWrapping="NoWrap"
+                                                             TextWrapping="Wrap"
                                                              FontWeight="SemiBold"
                                                              Foreground="{DynamicResource ThemeAccentBrush}"
                                                              FontSize="14"
                                                              VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding OtherForecastWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding OtherForecastWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding OtherForecastHasWait}"/>
-                                    </StackPanel>
-                                    <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0"
-                                                IsVisible="{Binding OtherForecastHasPace}"
-                                                ToolTip.Tip="{Binding OtherForecastHint}">
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,2,0,0"
+                                          IsVisible="{Binding OtherForecastHasPace}"
+                                          ToolTip.Tip="{Binding OtherForecastHint}">
                                         <TextBlock Text="{Binding OtherForecastPaceText}"
                                                    Opacity="0.75"
                                                    FontSize="11"
+                                                   TextWrapping="Wrap"
                                                    VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding OtherForecastPaceWait}"
+                                        <TextBlock Grid.Column="1"
+                                                   Text="{Binding OtherForecastPaceWait}"
                                                    Opacity="0.6"
                                                    FontSize="11"
                                                    VerticalAlignment="Center"
+                                                   Margin="8,0,0,0"
                                                    IsVisible="{Binding OtherForecastHasPaceWait}"/>
-                                    </StackPanel>
+                                    </Grid>
                                     <SelectableTextBlock Text="{Binding OtherForecastText}"
                                                          TextWrapping="Wrap"
                                                          FontWeight="SemiBold"
@@ -319,6 +337,7 @@
 
                         <Border Grid.Column="2"
                                 HorizontalAlignment="Stretch"
+                                ClipToBounds="True"
                                 Background="{DynamicResource CardBackgroundBrush}"
                                 BorderBrush="{DynamicResource CardStrokeBrush}"
                                 BorderThickness="1" CornerRadius="8" Padding="14,10">

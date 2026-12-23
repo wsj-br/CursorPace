@@ -41,14 +41,14 @@ public sealed class JsonPlanStore : IPlanStore
         {
             if (!File.Exists(_settingsPath))
             {
-                var blank = new AppSettings();
+                var blank = AssignDetectedLocale(new AppSettings());
                 Save(blank);
                 return blank;
             }
 
             var json = File.ReadAllText(_settingsPath);
             var stored = JsonSerializer.Deserialize<StoredSettings>(json, Options);
-            return stored == null ? new AppSettings() : ToAppSettings(stored);
+            return PersistDetectedLocale(stored == null ? new AppSettings() : ToAppSettings(stored));
         }
         catch (JsonException)
         {
@@ -75,9 +75,35 @@ public sealed class JsonPlanStore : IPlanStore
         {
         }
 
-        var blank = new AppSettings();
+        var blank = AssignDetectedLocale(new AppSettings());
         try { Save(blank); } catch { }
         return blank;
+    }
+
+    private static AppSettings AssignDetectedLocale(AppSettings settings)
+    {
+        settings.UiLocale ??= UiLocales.DetectFromOs();
+        return settings;
+    }
+
+    private AppSettings PersistDetectedLocale(AppSettings settings)
+    {
+        if (settings.UiLocale != null)
+            return settings;
+
+        AssignDetectedLocale(settings);
+        try
+        {
+            Save(settings);
+        }
+        catch (IOException)
+        {
+        }
+        catch (UnauthorizedAccessException)
+        {
+        }
+
+        return settings;
     }
 
     public void Save(AppSettings settings)

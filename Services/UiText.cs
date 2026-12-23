@@ -45,6 +45,23 @@ public static class UiText
             "Could not write the backup file." => T("Could not write the backup file."),
             "Could not determine the destination folder." => T("Could not determine the destination folder."),
             "Could not open the destination folder." => T("Could not open the destination folder."),
+            "Could not check for updates." => T("Could not check for updates."),
+            "The update check timed out." => T("The update check timed out."),
+            "The GitHub release response was empty." => T("The GitHub release response was empty."),
+            "The GitHub release response was unreadable." => T("The GitHub release response was unreadable."),
+            "The GitHub release is missing a version tag." => T("The GitHub release is missing a version tag."),
+            "This release does not include a package for this install." => T("This release does not include a package for this install."),
+            "The downloaded update failed the checksum check." => T("The downloaded update failed the checksum check."),
+            "The update download timed out." => T("The update download timed out."),
+            "Could not download the update." => T("Could not download the update."),
+            "The downloaded update file is missing." => T("The downloaded update file is missing."),
+            "This copy of CursorPace cannot install updates automatically." => T("This copy of CursorPace cannot install updates automatically."),
+            "Could not start the update installer." => T("Could not start the update installer."),
+            "Could not determine the AppImage path." => T("Could not determine the AppImage path."),
+            "Could not write the new AppImage next to the current file." => T("Could not write the new AppImage next to the current file."),
+            "pkexec is required to install the Debian package." => T("pkexec is required to install the Debian package."),
+            "Could not determine the CursorPace.app path." => T("Could not determine the CursorPace.app path."),
+            "Could not open the download page." => T("Could not open the download page."),
             _ => message
         };
     }
