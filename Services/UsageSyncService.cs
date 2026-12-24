@@ -130,9 +130,9 @@ public sealed class UsageSyncService : IUsageSyncService
     {
         var merged = RemoteSyncMerge.UnionSamples(_document.Samples, remoteSamples);
         var latestStart = RemoteSyncMerge.LatestCycleStartUtc(_document.CycleStartUtc, remoteCycleStartUtc);
-        var added = merged.Count - _document.Samples.Count;
+        var changed = RemoteSyncMerge.CountSampleChanges(_document.Samples, merged);
 
-        if (added <= 0 && latestStart == _document.CycleStartUtc)
+        if (changed <= 0 && latestStart == _document.CycleStartUtc)
             return 0;
 
         _document = new UsageSampleDocument
@@ -145,7 +145,7 @@ public sealed class UsageSyncService : IUsageSyncService
         if (Status == SyncStatus.Ok)
             StatusText = FormatUpdatedText();
         RaiseStateChanged();
-        return Math.Max(added, 0);
+        return Math.Max(changed, 0);
     }
 
     public void Dispose()

@@ -4,8 +4,9 @@ namespace CursorPace.Services;
 
 /// <summary>
 /// Pure client-side merge for sync-server canonical state.
-/// Mirrors the server rules: sample union by instant, newest cycle bounds win,
-/// history union by start date.
+/// Sample identity is the UTC microsecond, matching the server canonical timestamp.
+/// When pulled percents differ at 4 fractional digits, the server values win.
+/// Newest cycle bounds win; history unions by start date.
 /// </summary>
 public static class RemoteSyncMerge
 {
@@ -13,23 +14,70 @@ public static class RemoteSyncMerge
         IReadOnlyList<UsageSample> local,
         IReadOnlyList<UsageSample> remote)
     {
-        var merged = new List<UsageSample>(local.Count + remote.Count);
-        var seen = new HashSet<long>();
+        var merged = new Dictionary<long, UsageSample>();
         foreach (var sample in local)
         {
-            if (seen.Add(sample.TimestampUtc.UtcTicks))
-                merged.Add(sample);
+            var key = MicrosecondKey(sample.TimestampUtc);
+            if (!merged.ContainsKey(key))
+                merged[key] = sample;
         }
 
         foreach (var sample in remote)
         {
-            if (seen.Add(sample.TimestampUtc.UtcTicks))
-                merged.Add(sample);
+            var key = MicrosecondKey(sample.TimestampUtc);
+            if (!merged.TryGetValue(key, out var existing) || PercentsDiffer(existing, sample))
+                merged[key] = sample;
         }
 
-        merged.Sort((a, b) => a.TimestampUtc.UtcTicks.CompareTo(b.TimestampUtc.UtcTicks));
-        return merged;
+        var result = new List<UsageSample>(merged.Values);
+        result.Sort((a, b) => a.TimestampUtc.UtcTicks.CompareTo(b.TimestampUtc.UtcTicks));
+        return result;
     }
+
+    public static int CountSampleChanges(
+        IReadOnlyList<UsageSample> before,
+        IReadOnlyList<UsageSample> after)
+    {
+        var previous = new Dictionary<long, UsageSample>();
+        foreach (var sample in before)
+        {
+            var key = MicrosecondKey(sample.TimestampUtc);
+            if (!previous.ContainsKey(key))
+                previous[key] = sample;
+        }
+
+        var changed = before.Count - previous.Count;
+        var afterKeys = new HashSet<long>();
+        foreach (var sample in after)
+        {
+            var key = MicrosecondKey(sample.TimestampUtc);
+            afterKeys.Add(key);
+            if (!previous.TryGetValue(key, out var old)
+                || PercentsDiffer(old, sample)
+                || old.TimestampUtc.UtcTicks != sample.TimestampUtc.UtcTicks)
+            {
+                changed++;
+            }
+        }
+
+        foreach (var key in previous.Keys)
+        {
+            if (!afterKeys.Contains(key))
+                changed++;
+        }
+
+        return changed;
+    }
+
+    internal static long MicrosecondKey(DateTimeOffset timestamp) =>
+        timestamp.UtcTicks / 10;
+
+    internal static bool PercentsDiffer(UsageSample left, UsageSample right) =>
+        RoundPercent(left.CursorModelsPercent) != RoundPercent(right.CursorModelsPercent)
+        || RoundPercent(left.OtherModelsPercent) != RoundPercent(right.OtherModelsPercent);
+
+    private static decimal RoundPercent(decimal value) =>
+        decimal.Round(value, 4, MidpointRounding.AwayFromZero);
 
     public static DateTimeOffset? LatestCycleStartUtc(DateTimeOffset? local, DateTimeOffset? remote)
     {

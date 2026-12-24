@@ -8,6 +8,10 @@ Add new entries in the `## [Unreleased]` section. When releasing, move those ent
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-24
+
+- **Changed**: sync - pull replaces a local sample when the server percent for the same UTC microsecond differs, so an admin correction on the sync server reaches this app on the next sync.
+
 ## [0.5.1] - 2026-12-23
 
 - **Added**: settings - **Language** labels English as **English (US)** and adds **English (UK)**. UK keeps the English strings and uses UK date and hour formats.

@@ -84,7 +84,7 @@ Cursor Models and Other Models stay independent.
 
 Settings replace the chart. **Back**, or the **Settings** heading, returns to it. The last tab opens again next time, including after a restart.
 
-**Sync Server** is optional. [CursorPace Sync Server](https://github.com/wsj-br/CursorPace-SyncServer) shares usage samples and billing-cycle bounds across machines on a local network, so a Mac, a Windows PC, and a Linux machine in the same development environment show the same chart. Install and run the server from that repository. Theme, language, window placement, and startup options stay on each computer.
+**Sync Server** is optional. [CursorPace Sync Server](https://github.com/wsj-br/CursorPace-SyncServer) shares usage samples and billing-cycle bounds across machines on a local network, so a Mac, a Windows PC, and a Linux machine in the same development environment show the same chart. Install and run the server from that repository. Theme, language, window placement, and startup options stay on each computer. After a sync, this app keeps the server percent for a sample time it already has when the pulled value differs. If an administrator corrects stored samples on the server, **Re-sync now** brings those values onto this machine.
 
 | Tab | What you can set |
 | --- | --- |

@@ -1295,6 +1295,44 @@ public class MainViewModelTests
     }
 
     [Fact]
+    public async Task RunRemoteSyncAsync_ReplacesLocalSampleWhenServerCorrectsPercent()
+    {
+        var calculator = new CycleCalculator();
+        var live = calculator.GenerateCycleFromBounds(
+            new DateTime(2026, 8, 1),
+            new DateTime(2026, 9, 1));
+        var store = ConfiguredRemoteStore();
+        store.Settings.ActiveCycle = live;
+        var instant = SampleAt(new DateTime(2026, 8, 10, 10, 0, 0), 76.2592m, 75.3273m);
+        var sync = new FakeSync { IsSignedIn = true, Status = SyncStatus.Ok };
+        sync.SampleStore.Document = new UsageSampleDocument
+        {
+            CycleStartUtc = AtUtc(2026, 8, 1),
+            Samples = [instant]
+        };
+        var remoteSync = new FakeRemoteSync
+        {
+            Result = new RemoteSyncResult(
+                true,
+                null,
+                new RemoteSyncCanonicalState(
+                    AtUtc(2026, 8, 1),
+                    live,
+                    [],
+                    [SampleAt(new DateTime(2026, 8, 10, 10, 0, 0), 61.5806m, 75.3273m)]),
+                0,
+                1)
+        };
+        var vm = CreateViewModel(sync, store, remoteSync);
+
+        await vm.RunRemoteSyncAsync();
+
+        Assert.Single(sync.SampleStore.Document.Samples);
+        Assert.Equal(61.5806m, sync.SampleStore.Document.Samples[0].CursorModelsPercent);
+        Assert.NotNull(vm.Chart.Document);
+    }
+
+    [Fact]
     public async Task RemoteSyncTimer_FiresAfterTenIdleMinutes()
     {
         var store = ConfiguredRemoteStore();
@@ -1829,14 +1867,14 @@ public class MainViewModelTests
         public int MergeRemoteSamples(IReadOnlyList<UsageSample> remoteSamples, DateTimeOffset? remoteCycleStartUtc)
         {
             var merged = RemoteSyncMerge.UnionSamples(SampleStore.Document.Samples, remoteSamples);
-            var added = merged.Count - SampleStore.Document.Samples.Count;
+            var changed = RemoteSyncMerge.CountSampleChanges(SampleStore.Document.Samples, merged);
             SampleStore.Document = new UsageSampleDocument
             {
                 Version = SampleStore.Document.Version,
                 CycleStartUtc = RemoteSyncMerge.LatestCycleStartUtc(SampleStore.Document.CycleStartUtc, remoteCycleStartUtc),
                 Samples = merged
             };
-            return Math.Max(added, 0);
+            return Math.Max(changed, 0);
         }
         public void Dispose() { }
 

@@ -40,6 +40,52 @@ public class RemoteSyncMergeTests
     }
 
     [Fact]
+    public void UnionSamples_ReplacesLocalWhenPulledPercentsDiffer()
+    {
+        var instant = new DateTimeOffset(2026, 12, 21, 22, 49, 21, TimeSpan.Zero);
+        var local = new List<UsageSample> { Sample(instant, 76.2592m, 75.3273m) };
+        var remote = new List<UsageSample> { Sample(instant, 61.5806m, 75.3273m) };
+
+        var merged = RemoteSyncMerge.UnionSamples(local, remote);
+
+        Assert.Single(merged);
+        Assert.Same(remote[0], merged[0]);
+        Assert.Equal(61.5806m, merged[0].CursorModelsPercent);
+    }
+
+    [Fact]
+    public void UnionSamples_KeepsLocalWhenPercentsMatchAtFourDigits()
+    {
+        var instant = new DateTimeOffset(2026, 12, 21, 22, 0, 1, TimeSpan.Zero);
+        var local = new List<UsageSample> { Sample(instant, 61.58055555555556m, 75.32727272727273m) };
+        var remote = new List<UsageSample> { Sample(instant, 61.5806m, 75.3273m) };
+
+        var merged = RemoteSyncMerge.UnionSamples(local, remote);
+
+        Assert.Single(merged);
+        Assert.Same(local[0], merged[0]);
+    }
+
+    [Fact]
+    public void UnionSamples_CollapsesSixAndSevenDigitTimestamps()
+    {
+        var six = new DateTimeOffset(2026, 12, 21, 22, 49, 21, TimeSpan.Zero).AddTicks(8_877_450);
+        var seven = six.AddTicks(3);
+        var local = new List<UsageSample>
+        {
+            Sample(six, 76.2592m, 75.3273m),
+            Sample(seven, 76.25916666666667m, 75.32727272727273m)
+        };
+        var remote = new List<UsageSample> { Sample(six, 61.5806m, 75.3273m) };
+
+        var merged = RemoteSyncMerge.UnionSamples(local, remote);
+
+        Assert.Single(merged);
+        Assert.Equal(61.5806m, merged[0].CursorModelsPercent);
+        Assert.Equal(six, merged[0].TimestampUtc);
+    }
+
+    [Fact]
     public void LatestCycleStartUtc_ReturnsMax()
     {
         var older = new DateTimeOffset(2026, 8, 1, 0, 0, 0, TimeSpan.Zero);

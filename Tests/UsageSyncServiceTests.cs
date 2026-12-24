@@ -113,6 +113,39 @@ public class UsageSyncServiceTests
     }
 
     [Fact]
+    public void MergeRemoteSamples_ReplacesLocalValuesWhenPulledPercentsDiffer()
+    {
+        var sync = CreateService(new AppSettings { CursorAccountConnected = true });
+        var instant = new DateTimeOffset(2026, 12, 21, 22, 49, 21, TimeSpan.Zero);
+        var original = new List<UsageSample>
+        {
+            new()
+            {
+                TimestampUtc = instant,
+                CursorModelsPercent = 76.2592m,
+                OtherModelsPercent = 75.3273m
+            }
+        };
+        Assert.Equal(1, sync.MergeRemoteSamples(original, null));
+
+        var corrected = new List<UsageSample>
+        {
+            new()
+            {
+                TimestampUtc = instant,
+                CursorModelsPercent = 61.5806m,
+                OtherModelsPercent = 75.3273m
+            }
+        };
+
+        var changed = sync.MergeRemoteSamples(corrected, null);
+
+        Assert.Equal(1, changed);
+        Assert.Single(sync.Samples);
+        Assert.Equal(61.5806m, sync.Samples[0].CursorModelsPercent);
+    }
+
+    [Fact]
     public async Task SampleAppended_RaisedOnlyWhenSampleStored()
     {
         var snapshot = new UsageSnapshot
@@ -197,10 +230,9 @@ public class UsageSyncServiceTests
 
     private sealed class FakeUsageSampleStore : IUsageSampleStore
     {
-        public UsageSampleDocument Load() => new();
-        public void Save(UsageSampleDocument document)
-        {
-        }
+        public UsageSampleDocument Document { get; private set; } = new();
+        public UsageSampleDocument Load() => Document;
+        public void Save(UsageSampleDocument document) => Document = document;
     }
 
     private sealed class FakeUsageClient : ICursorUsageClient
